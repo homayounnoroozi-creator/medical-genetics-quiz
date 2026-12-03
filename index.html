@@ -1,0 +1,2296 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="آزمون تعاملی ۳۰ سؤالی ژنتیک پزشکی؛ مناسب موبایل و آیفون" />
+  <meta name="theme-color" content="#0f294a" />
+  <title>آزمون تعاملی ژنتیک پزشکی — مبانی مولکولی وراثت، جهش و ترمیم DNA</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #dce4ef;
+      --text: #162235;
+      --text-muted: #52637a;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --secondary: #0f766e;
+      --secondary-soft: #f0fdfa;
+      --secondary-border: #99f6e4;
+      --correct: #15803d;
+      --correct-soft: #f0fdf4;
+      --correct-border: #86efac;
+      --wrong: #b91c1c;
+      --wrong-soft: #fef2f2;
+      --wrong-border: #fca5a5;
+      --tip-bg: #fffbeb;
+      --tip-border: #f59e0b;
+      --tip-text: #78350f;
+      --neutral-soft: #f1f5f9;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      min-height: 100vh;
+      direction: rtl;
+    }
+
+    .ltr-inline {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92em;
+      background: rgba(15, 23, 42, 0.05);
+      padding: 0 5px;
+      border-radius: 5px;
+      margin: 0 2px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 16px 48px;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, #0f294a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .app-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .app-subtitle {
+      font-size: 0.88rem;
+      color: #dbeafe;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-header {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    /* Progress Bar */
+    .progress-section {
+      margin-top: 16px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .progress-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+    }
+
+    .progress-count {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .progress-stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.83rem;
+      color: #e0f2fe;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #34d399;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Question Navigator */
+    .nav-palette-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-palette-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-palette-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .nav-legend {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .dot-current { background: var(--primary); }
+    .dot-submitted { background: #6366f1; }
+    .dot-correct { background: var(--correct); }
+    .dot-wrong { background: var(--wrong); }
+    .dot-empty { background: #cbd5e1; }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(15, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-grid {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    .nav-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 2px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--primary);
+    }
+
+    .nav-pill.is-submitted {
+      background: #eef2ff;
+      border-color: #818cf8;
+      color: #3730a3;
+    }
+
+    .nav-pill.is-revealed-correct {
+      background: var(--correct-soft);
+      border-color: var(--correct);
+      color: var(--correct);
+    }
+
+    .nav-pill.is-revealed-wrong {
+      background: var(--wrong-soft);
+      border-color: var(--wrong);
+      color: var(--wrong);
+    }
+
+    .nav-pill.is-current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.25);
+    }
+
+    /* Question Card */
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .question-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-num {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .badge-topic {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      border: 1px solid var(--secondary-border);
+    }
+
+    .question-stem {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 18px;
+      line-height: 1.9;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: right;
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f5f9ff;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-label {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .option-text {
+      flex: 1;
+      padding-top: 3px;
+      line-height: 1.75;
+    }
+
+    .option-status-tag {
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-top: 3px;
+    }
+
+    .option-btn.is-selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn.is-selected .option-label {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-btn.is-locked-selected {
+      border-color: #6366f1;
+      background: #eef2ff;
+    }
+
+    .option-btn.is-locked-selected .option-label {
+      background: #4f46e5;
+      color: #ffffff;
+    }
+
+    .option-btn.is-revealed-correct {
+      border-color: var(--correct);
+      background: var(--correct-soft);
+    }
+
+    .option-btn.is-revealed-correct .option-label {
+      background: var(--correct);
+      color: #ffffff;
+    }
+
+    .option-btn.is-revealed-wrong {
+      border-color: var(--wrong);
+      background: var(--wrong-soft);
+    }
+
+    .option-btn.is-revealed-wrong .option-label {
+      background: var(--wrong);
+      color: #ffffff;
+    }
+
+    /* Status banner after submit, before reveal */
+    .submitted-notice {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: #312e81;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.89rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    /* Action Buttons */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      padding: 10px 18px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: #ffffff;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #0d5e57;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-soft);
+      border-color: #94a3b8;
+    }
+
+    .btn-danger-outline {
+      background: var(--wrong-soft);
+      color: var(--wrong);
+      border-color: var(--wrong-border);
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: #fee2e2;
+    }
+
+    /* Answer Key Section */
+    .answer-key-box {
+      margin-top: 22px;
+      border-top: 2px dashed var(--border);
+      padding-top: 20px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ak-verdict {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      border: 1px solid;
+    }
+
+    .ak-verdict.is-correct {
+      background: var(--correct-soft);
+      border-color: var(--correct-border);
+      color: #14532d;
+    }
+
+    .ak-verdict.is-wrong {
+      background: var(--wrong-soft);
+      border-color: var(--wrong-border);
+      color: #7f1d1d;
+    }
+
+    .ak-verdict-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .ak-compare-row {
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .ak-block {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+
+    .ak-block-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #0f294a;
+      margin-bottom: 8px;
+    }
+
+    .ak-clue {
+      margin-top: 10px;
+      background: var(--primary-soft);
+      border-right: 4px solid var(--primary);
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .ak-options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .ak-option-card {
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .ak-option-card.is-right {
+      border-color: var(--correct-border);
+      background: #f7fee7;
+    }
+
+    .ak-option-card.is-wrong {
+      border-color: #e2e8f0;
+      background: #fafafa;
+    }
+
+    .ak-option-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .tag-right {
+      background: var(--correct);
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 0.78rem;
+    }
+
+    .tag-wrong {
+      background: #64748b;
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 0.78rem;
+    }
+
+    .exam-tip-box {
+      background: var(--tip-bg);
+      border: 1.5px solid var(--tip-border);
+      border-right: 6px solid var(--tip-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      color: var(--tip-text);
+    }
+
+    .exam-tip-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+      color: #92400e;
+    }
+
+    .exam-tip-source {
+      margin-top: 8px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #b45309;
+    }
+
+    /* Results View */
+    .results-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+    }
+
+    .results-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+
+    .score-ring-wrap {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      flex-shrink: 0;
+    }
+
+    .score-ring-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    .score-percent {
+      font-size: 1.6rem;
+      color: var(--primary);
+    }
+
+    .score-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .stats-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-box {
+      border-radius: var(--radius-md);
+      padding: 14px;
+      border: 1px solid;
+      text-align: center;
+    }
+
+    .stat-correct {
+      background: var(--correct-soft);
+      border-color: var(--correct-border);
+      color: var(--correct);
+    }
+
+    .stat-wrong {
+      background: var(--wrong-soft);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
+    }
+
+    .stat-unanswered {
+      background: var(--neutral-soft);
+      border-color: #cbd5e1;
+      color: #334155;
+    }
+
+    .stat-num {
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+
+    .stat-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .results-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    /* Coverage Table */
+    .coverage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .coverage-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .coverage-desc {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.87rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: #0f294a;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cov-badge-ok {
+      display: inline-block;
+      background: var(--correct-soft);
+      color: var(--correct);
+      border: 1px solid var(--correct-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .q-link-chip {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      margin: 2px;
+      cursor: pointer;
+    }
+
+    /* Wrong Questions Review List */
+    .review-header-bar {
+      background: #fff1f2;
+      border: 1px solid var(--wrong-border);
+      color: #881337;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .review-item {
+      margin-bottom: 22px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .modal-body {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+
+    /* iPhone / iOS Safari compatibility */
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+    }
+
+    button, .btn, .btn-header, .option-btn, .nav-pill, .q-link-chip {
+      -webkit-appearance: none;
+      appearance: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button { font-family: inherit; }
+
+    .container {
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-right: max(12px, env(safe-area-inset-right));
+      padding-bottom: max(32px, env(safe-area-inset-bottom));
+      padding-left: max(12px, env(safe-area-inset-left));
+    }
+
+    .modal-backdrop {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-top: max(16px, env(safe-area-inset-top));
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+    }
+
+    .modal-box {
+      max-height: calc(100vh - 32px);
+      max-height: calc(100svh - 32px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @media (max-width: 600px) {
+      .app-header { padding: 16px; }
+      .app-title { font-size: 1.08rem; line-height: 1.65; }
+      .app-subtitle { font-size: 0.82rem; }
+      .header-actions { width: 100%; }
+      .btn-header { flex: 1 1 auto; min-height: 44px; }
+      .question-card, .coverage-card { padding: 15px; }
+      .question-stem { font-size: 1rem; }
+      .option-btn { min-height: 48px; padding: 12px; }
+      .controls-bar { align-items: stretch; }
+      .controls-group { width: 100%; }
+      .controls-group .btn, .controls-bar > .btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        min-height: 44px;
+      }
+      .results-actions .btn { min-height: 44px; }
+      .modal-actions { flex-wrap: wrap; }
+      .modal-actions .btn { flex: 1 1 120px; min-height: 44px; justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="header-top">
+        <div>
+          <h1 class="app-title">آزمون جامع ژنتیک پزشکی (۳۰ سؤال چهارگزینه‌ای)</h1>
+          <p class="app-subtitle">مبانی مولکولی وراثت، رونویسی و ترجمه + جهش، عوامل جهش‌زا و ترمیم <span class="ltr-inline">DNA</span> — جزوات دکتر لیلا علیدوست</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="btnShowResults" class="btn-header">پایان آزمون و کارنامه</button>
+          <button type="button" id="btnResetQuiz" class="btn-header">شروع مجدد</button>
+        </div>
+      </div>
+      <div class="progress-section">
+        <div class="progress-meta">
+          <span class="progress-count" id="progressCountText">سؤال ۱ از ۳۰</span>
+          <div class="progress-stats">
+            <span id="submittedCountText">ثبت‌شده: ۰ از ۳۰</span>
+            <span id="remainingCountText">باقی‌مانده: ۳۰</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBarFill" style="width: 3.33%;"></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="quizView">
+      <section class="nav-palette-card" aria-label="نوار پیمایش سؤالات">
+        <div class="nav-palette-header">
+          <span class="nav-palette-title">پیمایش سریع سؤالات</span>
+          <div class="nav-legend">
+            <span class="legend-item"><span class="legend-dot dot-current"></span> سؤال فعلی</span>
+            <span class="legend-item"><span class="legend-dot dot-submitted"></span> ثبت‌شده (پاسخ‌نامه بسته)</span>
+            <span class="legend-item"><span class="legend-dot dot-correct"></span> درست</span>
+            <span class="legend-item"><span class="legend-dot dot-wrong"></span> غلط</span>
+            <span class="legend-item"><span class="legend-dot dot-empty"></span> بی‌پاسخ</span>
+          </div>
+        </div>
+        <div class="nav-grid" id="navGrid"></div>
+      </section>
+
+      <section class="question-card" id="questionCard"></section>
+    </main>
+
+    <section id="resultsView" class="hidden"></section>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 class="modal-title" id="modalTitle">تأیید</h3>
+      <p class="modal-body" id="modalBody"></p>
+      <div class="modal-actions">
+        <button type="button" id="modalCancel" class="btn btn-outline">انصراف</button>
+        <button type="button" id="modalConfirm" class="btn btn-primary">تأیید</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LABELS = ['الف', 'ب', 'ج', 'د'];
+
+    function toPersianDigits(val) {
+      const map = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(val).replace(/\d/g, (d) => map[Number(d)]);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // Wrap Latin sequences, formulas, units, and DNA directions safely for RTL rendering
+    function formatMixed(text) {
+      const escaped = escapeHtml(text);
+      const pattern = /((?:5'|3'|[A-Za-z][A-Za-z0-9\-_'’⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹→↔+*\/.,:() ]*[A-Za-z0-9'’⁻⁺¹²³⁴⁵⁶⁷⁸⁹])|(?:10[⁻\-]?[0-9¹²³⁴⁵⁶⁷⁸⁹]+(?:\s*×\s*[0-9.]+)?)|(?:[0-9.]+\s*(?:nm|kb|bp|ATP|DNA|RNA|UV|ROS|rNTPs|dNTP|p53|ATM|H2A|H2B|H3|H4|H1)))/g;
+      return escaped.replace(pattern, (match) => {
+        const trimmed = match.trim();
+        if (!trimmed || /^[0-9.,]+$/.test(trimmed)) return match;
+        return `<span class="ltr-inline">${trimmed}</span>`;
+      });
+    }
+
+    const QUESTIONS = [
+      {
+        id: 1,
+        topic: 'جزوهٔ ۱ • وراثت، محیط و تنوع ژنتیکی',
+        stem: 'بر اساس مبانی وراثت و تفاوت‌های فردی، کدام عبارت دربارهٔ دوقلوهای همسان و سهم وراثت و محیط دقیق‌تر است؟',
+        options: [
+          'دوقلوهای همسان به علت داشتن توالی ژنتیکی ۱۰۰٪ یکسان، اثر انگشت کاملاً منطبق دارند و تفاوت اصلی آنان تنها در قد و استعداد بیماری‌هاست.',
+          'بیش از ۹۹.۹٪ تفاوت‌های ظاهری و ریسک بیماری‌های میان انسان‌ها ناشی از تعامل ۰.۱٪ تشابه ژنتیکی با عوامل محیطی پس از تولد است.',
+          'حتی اگر یک سیب را به دو نیم تقسیم کنیم، دو قلوی همسان مزه یا بوی آن را دقیقاً یکسان حس نمی‌کنند و اثر انگشت آنان نیز کاملاً شبیه هم نیست.',
+          'صفات تک‌ژنی مانند گروه خونی و صفات مولتی‌فاکتوریال مانند قد به یک میزان تحت تأثیر تغذیهٔ دوران جنینی و سبک زندگی مادر قرار می‌گیرند.'
+        ],
+        correctIndex: 2,
+        clue: 'عبارت‌های «دوقلوهای همسان»، «مزه یا بوی آن» و «اثر انگشت» در گزینهٔ صحیح مستقیماً به استثناها و ظرایف بیان‌شده در ویس استاد اشاره دارد.',
+        explanation: 'همهٔ انسان‌ها ۹۹.۹٪ شباهت توالی ژنتیکی دارند و تنوع انسانی از ۰.۱٪ تفاوت ژنتیکی ناشی می‌شود. طبق ویس استاد، دو قلوهای همسان در اثر انگشت نیز کاملاً یکسان نیستند (الگوی پایه ژنتیکی است اما خطوط فرعی به محیط داخل رحم و جریانات مایع آمنیون وابسته است) و به علت تنوع ژنتیکی در گیرنده‌های پروتئینی چشایی و بویایی، حتی مزه و بوی دو نیمهٔ یک سیب را دقیقاً یکسان حس نمی‌کنند.',
+        optionAnalyses: [
+          'نادرست. طبق ویس استاد (ص ۲)، اثر انگشت دوقلوهای همسان کاملاً شبیه هم نیست؛ ژنتیک تنها الگوی پایه را تعیین می‌کند و خطوط فرعی تحت تأثیر محیط داخل رحم، نحوهٔ قرارگیری جنین و جریانات مایع آمنیون شکل می‌گیرد.',
+          'نادرست. اعداد جابه‌جا شده‌اند: تمام انسان‌ها ۹۹.۹٪ شباهت توالی ژنتیکی دارند و تفاوت‌ها (چهره، اندام، ریسک بیماری و درک حواس) ناشی از ۰.۱٪ تفاوت ژنتیکی (در تعامل با محیط) است، نه ۰.۱٪ تشابه.',
+          'درست. هر دو نکته دقیقاً مطابق ویس استاد صفحهٔ ۲ است: تفاوت درک حسی حتی در یک سیب دو نیم‌شده به دلیل تنوع ژنتیکی گیرنده‌های چشایی/بویایی و تفاوت خطوط فرعی اثر انگشت به علت محیط داخل رحم.',
+          'نادرست. در ویس استاد تصریح شده که در صفاتی مانند گروه خونی، سهم ژنتیک بسیار پررنگ است؛ اما در صفات چندعاملی (مولتی‌فاکتوریال) مانند قد، علاوه بر ژنتیک، تغذیهٔ دوران جنینی، متابولیسم و سبک زندگی مادر نقش مؤثری دارند.'
+        ],
+        examTip: 'انسان‌ها ۹۹.۹٪ مشابه و ۰.۱٪ متفاوت‌اند؛ حتی در دوقلوهای همسان، خطوط فرعی اثر انگشت (به علت محیط رحم و مایع آمنیون) و درک مزه/بوی یک سیب یکسان نیست.',
+        sourceRef: 'جزوهٔ ۱، صفحهٔ ۲، اسلاید ۲ و ویس استاد'
+      },
+      {
+        id: 2,
+        topic: 'جزوهٔ ۱ • ساختار شیمیایی و ابعادی DNA',
+        stem: 'در ساختار مارپیچ دوگانهٔ DNA طبیعی سلول (فرم B-DNA)، کدام گزینه دربارهٔ پیوندها، گروه‌های عاملی و ابعاد مولکولی صحیح است؟',
+        options: [
+          'گروه فسفات به کربن 3\' قند دئوکسی‌ریبوز متصل است و پیوند فسفودی‌استر در جهت 3\' به 5\' برقرار می‌شود.',
+          'قطر مارپیچ در سراسر مولکول ثابت و برابر 2 nm، فاصلهٔ دو جفت باز مجاور 0.34 nm و طول یک دور کامل مارپیچ 3.4 nm است.',
+          'قند دئوکسی‌ریبوز در کربن شمارهٔ 3\' فاقد اکسیژن است و رشته‌ها به‌صورت موازی (Parallel) در کنار هم قرار می‌گیرند.',
+          'در شرایط فیزیولوژیک، مسدود شدن شیار کوچک و بزرگ تأثیری بر بیان ژن ندارد، اما تغییر غلظت نمک می‌تواند B-DNA را به A-DNA یا Z-DNA تبدیل کند.'
+        ],
+        correctIndex: 1,
+        clue: 'پرسش به طور مشخص ابعاد دقیق و جهت‌گیری درست اجزای B-DNA را بر اساس اسلایدهای ۳ و ۴ می‌سنجد.',
+        explanation: 'در اسلاید ۴، قطر مارپیچ دوگانهٔ DNA برابر 2 nm (ثابت در سراسر مولکول به دلیل جفت شدن پورین دوحلقه‌ای با پیریمیدین تک‌حلقه‌ای)، فاصلهٔ دو جفت باز مجاور 0.34 nm و طول یک دور کامل مارپیچ (۱۰ جفت باز) برابر 3.4 nm است.',
+        optionAnalyses: [
+          'نادرست. طبق تصویر اسلاید ۳، گروه فسفات به کربن 5\' و گروه OH به کربن 3\' قند دئوکسی‌ریبوز متصل است و جهت پیوند فسفودی‌استر 5\' به 3\' است.',
+          'درست. هر سه عدد دقیقاً با ابعاد مشخص‌شده در اسلاید ۴ مطابقت دارد.',
+          'نادرست. قند دئوکسی‌ریبوز در کربن شمارهٔ 2\' (نه 3\') فاقد اکسیژن است و دو رشتهٔ DNA ناهمسو (آنتی‌پارالل) هستند، نه موازی.',
+          'نادرست. بخش دوم جمله (تبدیل به A-DNA و Z-DNA) درست است، اما بخش اول غلط است؛ زیرا شیار کوچک و بزرگ محل اتصال بسیاری از فاکتورها و آنزیم‌ها هستند و مسدود شدن آن‌ها بیان ژن و تولید پروتئین را متوقف می‌کند.'
+        ],
+        examTip: 'کربن 2\' دئوکسی‌ریبوز بدون O، کربن 3\' دارای OH، کربن 5\' متصل به فسفات است؛ ابعاد B-DNA: قطر 2 nm، گام بین دو باز 0.34 nm و یک دور کامل 3.4 nm.',
+        sourceRef: 'جزوهٔ ۱، صفحهٔ ۳، اسلاید ۳ و ۴ و ویس استاد'
+      },
+      {
+        id: 3,
+        topic: 'جزوهٔ ۱ • پایداری، انواع و کاربرد پزشکی RNA',
+        stem: 'کدام مورد جزء دلایل ناپایداری بیشتر RNA نسبت به DNA یا کاربردهای پزشکی RNAهای غیرکدکننده محسوب نمی‌شود؟',
+        options: [
+          'وجود گروه هیدروکسیل (OH) روی کربن 2\' قند ریبوز که واکنش‌پذیری شیمیایی RNA را افزایش می‌دهد.',
+          'عدم اتصال RNA به پروتئین‌های محافظتی در مقایسه با DNA و وجود آنزیم‌های نوکلئاز تخریب‌کنندهٔ RNA در محیط سلول.',
+          'استفاده از سطح بیان miRNA و lncRNA به‌عنوان بیومارکر تشخیص زودرس بیماری‌های نورودژنراتیو حتی تا ۱۰ سال پیش از علائم بالینی.',
+          'نبود هرگونه پیوند هیدروژنی درون‌مولکولی در ساختار تک‌رشته‌ای RNA که مانع تشکیل ساختارهای سه‌بعدی و عملکرد آنزیمی آن می‌شود.'
+        ],
+        correctIndex: 3,
+        clue: 'کلمهٔ «محسوب نمی‌شود» در صورت سؤال به دنبال یک عبارت نادرست دربارهٔ ساختار و پایداری RNA است.',
+        explanation: 'برخلاف گزینهٔ «د»، RNA اگرچه تک‌رشته‌ای است، اما در برخی نواحی با توالی‌های مکمل در کنار هم، پیوندهای هیدروژنی درون‌مولکولی و فولدینگ تشکیل می‌دهد (مانند ساختار سه‌بعدی tRNA) و حتی می‌تواند مانند آنزیم عمل کند.',
+        optionAnalyses: [
+          'نادرست (این ویژگی درست است و دلیل سؤال نیست). وجود OH در کربن 2\' ریبوز یکی از سه دلیل اصلی ناپایداری و فعالیت شیمیایی بالای RNA است.',
+          'نادرست (این ویژگی درست است). DNA در هسته همیشه همراه پروتئین است و نوکلئاز تخریب‌کنندهٔ DNA در هسته وجود ندارد، برخلاف RNA در سیتوپلاسم.',
+          'نادرست (این نکته درست است). بیش از ۸۰٪ ژنوم به پروتئین کد نمی‌شود؛ از بین RNAهای غیرکدکنندهٔ تنظیمی (miRNA, lncRNA, circRNA)، دو مورد اول بیومارکر تشخیصی آلزایمر و پارکینسون تا ۱۰ سال قبل از علائم‌اند.',
+          'درست (گزینهٔ نادرست علمی که باید انتخاب شود). پیوند هیدروژنی درون‌مولکولی در RNA وجود دارد و باعث ساختارهای سه‌بعدی متنوع و فعالیت آنزیمی می‌شود.'
+        ],
+        examTip: 'RNA به‌رغم تک‌رشته‌ای بودن، پیوند هیدروژنی درون‌مولکولی و خاصیت آنزیمی دارد؛ بیش از ۸۰٪ ژنوم به پروتئین کد نمی‌شود و miRNA/lncRNA بیومارکر تا ۱۰ سال پیش از علائم‌اند.',
+        sourceRef: 'جزوهٔ ۱، صفحهٔ ۳ و ۴، اسلاید ۵ و ویس استاد'
+      },
+      {
+        id: 4,
+        topic: 'جزوهٔ ۱ • هسته هیستونی، نوکلئوزوم و سلنوئید',
+        stem: 'در نخستین مراحل متراکم‌سازی DNA یوکاریوتی، ترتیب و نقش پروتئین‌های هیستونی کدام است؟',
+        options: [
+          'پیچیدن حدود ۱.۶۵ دور DNA (۱۴۷ جفت باز) به دور اکتامر H2A, H2B, H3, H4 و سپس اتصال H1 به نواحی رابط برای تشکیل فیبر 30 nm.',
+          'پیچیدن ۲ دور کامل DNA (۲۰۰ جفت باز) به دور اکتامر شامل H1, H2A, H2B, H3 و ایجاد فیبر 10 nm.',
+          'اتصال پروتئین‌های اسیدی غیرهیستونی غنی از آرژینین و لیزین به ستون فسفات دارای بار مثبت DNA برای ساخت نوکلئوزوم.',
+          'اتصال مستقیم هیستون H1 به هستهٔ اکتامری برای تبدیل فیبر 30 nm (سلنوئید) به دومین‌های حلقوی 300 nm.'
+        ],
+        correctIndex: 0,
+        clue: 'پرسش بر دقت در اعداد («۱.۶۵ دور»، «۱۴۷ جفت باز»)، ترکیب دقیق اکتامر و نقش هیستون H1 در تبدیل فیبر 10 nm به 30 nm تکیه دارد.',
+        explanation: 'اکتامر هیستونی شامل دو نسخه از هر یک از هیستون‌های H2A، H2B، H3 و H4 (جمعاً ۸ مولکول) است که به دلیل فراوانی آمینواسیدهای بازی آرژینین و لیزین بار مثبت دارند و با فسفات‌های منفی DNA پیوند الکترواستاتیک می‌دهند. DNA حدود ۱.۶۵ دور (۱۴۷ جفت باز) به دور آن می‌پیچد (نوکلئوزوم 10-11 nm). سپس H1 به DNA رابط متصل شده و فیبر 30 nm (سلنوئید) را می‌سازد.',
+        optionAnalyses: [
+          'درست. تمام جزئیات شامل ۱.۶۵ دور، ۱۴۷ جفت باز، اعضای اکتامر و نقش H1 در تشکیل فیبر ۳۰ نانومتری کاملاً مطابق جزوه است.',
+          'نادرست. مقدار پیچش ۱.۶۵ دور (۱۴۷ جفت باز) است و هیستون H1 جزو اکتامر نیست؛ اکتامر از H2A، H2B، H3 و H4 تشکیل شده است.',
+          'نادرست. هیستون‌ها پروتئین‌های بازی (دارای بار مثبت به علت آرژینین و لیزین) و DNA دارای بار منفی (گروه فسفات) است. پروتئین‌های اسیدی غیرهیستونی در مراحل بعدی (لوپ‌های 300 nm) دخالت دارند.',
+          'نادرست. H1 فیبر ۱۰ نانومتری را به ۳۰ نانومتری تبدیل می‌کند؛ تبدیل به حلقه‌های ۳۰۰ نانومتری با دخالت پروتئین‌های اسیدی غیرهیستونی (Protein scaffold) انجام می‌شود.'
+        ],
+        examTip: 'اکتامر نوکلئوزوم = ۲×(H2A, H2B, H3, H4) با بار مثبت + ۱.۶۵ دور DNA (۱۴۷ bp)؛ هیستون H1 در ناحیه رابط، فیبر ۱۰ nm را به سلنوئید ۳۰ nm تبدیل می‌کند.',
+        sourceRef: 'جزوهٔ ۱، صفحهٔ ۴ و ۵، اسلاید ۷–۸ و ویس استاد'
+      },
+      {
+        id: 5,
+        topic: 'جزوهٔ ۱ • مراحل تراکم کروموزوم، یوکروماتین و هتروکروماتین',
+        stem: 'کدام مقایسه دربارهٔ سطوح تراکم DNA در چرخهٔ سلولی و ویژگی‌های کروماتین صحیح است؟',
+        options: [
+          'کروموزوم متافازی دوکروماتیدی با قطر 700 nm بیشترین فشردگی را دارد و پس از تقسیم، هر سلول دختری یک کروموزوم دوکروماتیدی به ارث می‌برد.',
+          'در رنگ‌آمیزی، یوکروماتین تیره‌تر دیده می‌شود و بخش بزرگی از آن را توالی‌های تکراری کم‌فعال تشکیل می‌دهند.',
+          'تراکم DNA از مارپیچ 2 nm تا کروموزوم متافازی 1,400 nm در مجموع حدود ۷۰۰ برابر است و کروموزوم تنها پس از از بین رفتن پوشش هسته در تقسیم مشاهده می‌شود.',
+          'هرچه DNA در یک ناحیه فشرده‌تر باشد، دسترسی RNA پلیمراز افزایش یافته و بیان ژن‌های آن ناحیه تشدید می‌شود.'
+        ],
+        correctIndex: 2,
+        clue: 'واژه‌های «۷۰۰ برابر»، «1,400 nm» و «از بین رفتن پوشش هسته» از ویس استاد و جدول اسلاید ۹ به دست می‌آیند.',
+        explanation: 'طبق زنجیرهٔ اسلایدهای ۸ و ۹ و ویس صفحهٔ ۵، قطر از 2 nm به 10-11 nm، 30 nm، 300 nm، 700 nm و نهایتاً کروموزوم متافازی 1,400 nm می‌رسد و DNA حدود ۷۰۰ برابر فشرده می‌شود. کروموزوم ساختاری است که تنها هنگام تقسیم و پس از از بین رفتن پوشش هسته دیده می‌شود.',
+        optionAnalyses: [
+          'نادرست. قطر کروموزوم متافازی 1,400 nm (نه 700 nm؛ 700 nm مربوط به حلقه‌های متراکم است) بوده و هر سلول دختری یک «کروماتید» به ارث می‌برد.',
+          'نادرست. طبق نکتهٔ تکمیلی امری، این ویژگی متعلق به «هتروکروماتین» است؛ «یوکروماتین» در رنگ‌آمیزی روشن‌تر دیده می‌شود و از نظر رونویسی فعال‌تر است.',
+          'درست. عدد فشردگی (۷۰۰ برابر)، قطر نهایی (1,400 nm) و زمان مشاهدهٔ کروموزوم همگی دقیقاً منطبق با ویس استاد و اسلاید ۹ هستند.',
+          'نادرست. برعکس، هرجا DNA فشرده‌تر باشد دسترسی RNA پلیمراز و ماشین رونویسی کمتر شده و ژن بیان نمی‌شود.'
+        ],
+        examTip: 'قطرها: 2 → 10-11 → 30 → 300 → 700 → 1,400 nm (فشردگی ۷۰۰ برابر). یوکروماتین = روشن و فعال؛ هتروکروماتین = تیره و حاوی توالی تکراری کم‌فعال.',
+        sourceRef: 'جزوهٔ ۱، صفحهٔ ۵، اسلاید ۸ و ۹، ویس استاد و نکتهٔ امری'
+      },
+      {
+        id: 6,
+        topic: 'جزوهٔ ۱ • سازمان‌دهی ژنوم هسته‌ای، اگزون و اینترون',
+        stem: 'کدام عبارت دربارهٔ توزیع، اندازه و ساختار ژن‌ها در ژنوم هسته‌ای انسان صحیح است؟',
+        options: [
+          'توزیع ژن‌ها روی کروموزوم‌ها یکسان است و بیشترین تراکم ژنی در ناحیهٔ سانترومر قرار دارد.',
+          'کروموزوم‌های ۱۹ و ۲۲ بسیار غنی از ژن و کروموزوم‌های ۴ و ۱۸ کم‌ژن هستند و در بسیاری از ژن‌ها مجموع طول اینترون‌ها بیشتر از اگزون‌هاست.',
+          'تمام ژن‌های ژنوم انسان دست‌کم دارای یک اینترون هستند و بزرگ‌ترین ژن بدن انسان ژن کدکنندهٔ هیستون است.',
+          'اینترون‌ها در مرحلهٔ رونویسی هرگز به RNA تبدیل نمی‌شوند و فقط اگزون‌ها در رونوشت اولیه حضور دارند.'
+        ],
+        correctIndex: 1,
+        clue: 'شماره‌های کروموزوم‌ها (۱۹ و ۲۲ در برابر ۴ و ۱۸) و نسبت طول اینترون به اگزون، سرنخ‌های دقیق صفحهٔ ۶ و ۷ هستند.',
+        explanation: 'توزیع ژن‌ها نامتوازن است: کروموزوم‌های ۱۹ و ۲۲ غنی از ژن (که از دست رفتنشان در جنین فاجعه‌بار است) و کروموزوم‌های ۴ و ۱۸ فقیر از ژن‌اند. در بسیاری از ژن‌ها مجموع طول اینترون‌ها بیشتر از اگزون‌هاست.',
+        optionAnalyses: [
+          'نادرست. توزیع ژن‌ها یکسان نیست و بیشترین تراکم ژن در ناحیهٔ زیر تلومر (ساب‌تلومر) است، نه سانترومر (در سانترومر DNA ماهواره‌ای تکراری بدون رونویسی قرار دارد).',
+          'درست. هر دو بخش این گزینه مطابق متن اسلاید ۱۹ و ویس استاد صفحهٔ ۶ و ۷ کاملاً صحیح است.',
+          'نادرست. تعداد معدودی از ژن‌های انسان فاقد اینترون‌اند؛ همچنین بزرگ‌ترین ژن بدن انسان «دیستروفین» است و ژن هیستون از کوچک‌ترین ژن‌ها محسوب می‌شود.',
+          'نادرست. اینترون‌ها در ابتدا رونویسی می‌شوند و در رونوشت اولیه (pre-mRNA) حضور دارند، اما طی مراحل پردازش mRNA حذف می‌گردند.'
+        ],
+        examTip: 'کروموزوم ۱۹ و ۲۲ غنی از ژن، ۴ و ۱۸ کم‌ژن؛ بیشترین تراکم ژن در زیر تلومر؛ دیستروفین بزرگ‌ترین و هیستون از کوچک‌ترین ژن‌هاست.',
+        sourceRef: 'جزوهٔ ۱، صفحهٔ ۶ و ۷، اسلاید ۱۹ و ویس استاد'
+      },
+      {
+        id: 7,
+        topic: 'جزوهٔ ۱ • ژنوم میتوکندریایی (mtDNA)',
+        stem: 'پدری مبتلا به یک بیماری ناشی از جهش در DNA میتوکندریایی (مانند LHON) و مادری سالم دارای دو فرزند دختر و پسر هستند. وضعیت و ویژگی‌های ژنوم میتوکندریایی در این خانواده چگونه است؟',
+        options: [
+          'پدر بیماری را به هیچ‌یک از فرزندان منتقل نمی‌کند؛ mtDNA طولی برابر 16.6 kb و ۳۷ ژن دارد و محتوای تکراری آن کم است.',
+          'بیماری فقط به پسر منتقل می‌شود؛ mtDNA خطی بوده و شامل ۲۲ ژن rRNA و ۲ ژن tRNA است.',
+          'بیماری به ۵۰٪ فرزندان منتقل می‌شود؛ mtDNA فقط از یک رشتهٔ منفرد تشکیل شده و در بافت‌های کم‌مصرف ATP تظاهر می‌یابد.',
+          'اگر مادر بیمار و پدر سالم بود، فقط دختران مبتلا می‌شدند زیرا وراثت سیتوپلاسمی محدود به جنس مؤنث است.'
+        ],
+        correctIndex: 0,
+        clue: 'عبارت «پدری مبتلا به یک بیماری... mtDNA» کلید وراثت منحصراً مادری (سیتوپلاسمی) و مشخصات جدول اسلاید ۱۱ است.',
+        explanation: 'mtDNA به‌صورت انحصاری از مادر به ارث می‌رسد؛ بنابراین پدر بیمار آن را به فرزندان منتقل نمی‌کند، در حالی که مادر بیمار آن را به تمام فرزندان دختر و پسر منتقل می‌سازد. mtDNA دو رشته‌ای حلقوی (رشته‌های H و L) با طول 16.6 kb، دارای ۳۷ ژن (شامل ۲۲ tRNA و ۲ rRNA) و محتوای تکراری کم است.',
+        optionAnalyses: [
+          'درست. هم الگوی وراثت غیرمندلی/مادری و هم تمام اعداد (16.6 kb، ۳۷ ژن، محتوای تکراری کم) دقیقاً مطابق جدول صفحهٔ ۶ است.',
+          'نادرست. mtDNA حلقوی (نه خطی) است، پدر آن را منتقل نمی‌کند و تعداد ژن‌ها ۲۲ tRNA و ۲ rRNA است (نه برعکس).',
+          'نادرست. mtDNA دو رشته‌ای حلقوی است و بیماری‌های آن (LHON و NARP) عمدتاً بافت‌های با بیشترین نیاز به ATP (عضلات، قلب و مغز) را درگیر می‌کنند.',
+          'نادرست. اگر مادر بیمار باشد، بیماری به تمام فرزندان اعم از دختر و پسر منتقل می‌شود.'
+        ],
+        examTip: 'وراثت mtDNA منحصراً مادری است (مادر به همهٔ دختران و پسران؛ پدر به هیچ‌کس). مشخصات: حلقوی 16.6 kb، ۳۷ ژن (۲۲ tRNA + ۲ rRNA)، درگیری قلب/عضله/مغز.',
+        sourceRef: 'جزوهٔ ۱، صفحهٔ ۶، اسلاید ۱۱ و ویس استاد'
+      },
+      {
+        id: 8,
+        topic: 'جزوهٔ ۱ • انواع توالی‌های DNA و عناصر تکراری',
+        stem: 'کدام گزینه دربارهٔ توالی‌های تکراری ژنوم انسان و تفاوت انواع آن‌ها نادرست است؟',
+        options: [
+          'توالی‌های تکرار زیاد یا متوسط حدود ۳۰ تا ۴۰ درصد ژنوم را تشکیل می‌دهند و رونویسی نمی‌شوند.',
+          'توالی‌های SINEs حدود 300 bp (مانند AluI) و توالی‌های LINEs حدود 6000 bp (مانند L1) طول دارند و جزء تکرارهای پراکنده هستند.',
+          'DNA ماهواره‌ای در ناحیهٔ سانترومر قرار دارد و هنگام سانتریفیوژ در شیب غلظت، نوار سبک‌تر در بالای لوله تشکیل می‌دهد.',
+          'میکروماهواره‌ها (STR) به علت ثبات کامل تعداد تکرارها در همهٔ افراد یک خانواده، برای ردیابی وراثت و تست ابوت کاربردی ندارند.'
+        ],
+        correctIndex: 3,
+        clue: 'قید «نادرست» در صورت سؤال، ما را متوجه کاربرد ژنتیکی میکروماهواره‌ها (نکتهٔ تکمیلی امری و ویس جزوهٔ ۲) می‌کند.',
+        explanation: 'دقیقاً برعکس گزینهٔ «د»، تعداد تکرارهای یک ریزماهواره (STR) می‌تواند بین افراد فرق کند و همین تفاوت آن جایگاه را به نشانگری عالی برای دنبال کردن انتقال قطعهٔ کروموزومی در خانواده، تشخیص هویت و تست ابوت تبدیل می‌کند.',
+        optionAnalyses: [
+          'نادرست (این گزاره صحیح است). حدود ۶۰–۷۰٪ ژنوم تک‌نسخه/اندک و ۳۰–۴۰٪ تکراری (پشت‌سرهم یا پراکنده) است که رونویسی نمی‌شوند.',
+          'نادرست (این گزاره صحیح است). هر دو مثال (AluI با ~۳۰۰ bp و L1 با ~۶۰۰۰ bp) دقیقاً در اسلاید ۲۱ و صفحهٔ ۷ ذکر شده‌اند.',
+          'نادرست (این گزاره صحیح است). طبق ویس استاد (جزوهٔ ۲ صفحهٔ ۱۰)، قطعات تکراری ماهواره‌ای سبک‌تر بوده و در بالای لولهٔ سانتریفیوژ به‌شکل دیسک یا گنبد ماهواره قرار می‌گیرند.',
+          'درست (گزینهٔ نادرست علمی). ریزماهواره‌ها/میکروماهواره‌ها (STR) به دلیل تفاوت تعداد تکرار در افراد، ابزار اصلی ردیابی وراثت در خانواده (امری ص ۱۷) و تست ابوت هستند.'
+        ],
+        examTip: 'توالی تکرارشونده (۳۰–۴۰٪): پشت‌سرهم (ماهواره‌ای، مینی‌ماهواره/VNTR/تلومری، میکروماهواره/STR مفید در ردیابی وراثت) و پراکنده (SINEs ~300 bp و LINEs ~6000 bp).',
+        sourceRef: 'جزوهٔ ۱، صفحهٔ ۶–۷، اسلاید ۲۰–۲۱، نکتهٔ امری و جزوهٔ ۲، صفحهٔ ۱۰'
+      },
+      {
+        id: 9,
+        topic: 'جزوهٔ ۱ • تلومر، پیری سلولی و خانواده‌های ژنی',
+        stem: 'با توجه به مباحث تلومر و خانواده‌های چندژنی، کدام عبارت از نظر علمی دقیق‌تر است؟',
+        options: [
+          'طول تلومر در همهٔ بافت‌های بدن یکسان است و اندازه‌گیری آن در چند سلول یک بافت می‌تواند زمان دقیق مرگ فرد را پیش‌بینی کند.',
+          'در سلول‌های بنیادی و سرطانی، طول تلومر به سرعت کوتاه می‌شود و مداخلات ضدپیری با افزایش طول تلومر خطر سرطان را کاهش می‌دهند.',
+          'توالی تلومری شامل تکرار 6 نوکلئوتیدی TTAGGG است؛ در تقسیمات معمولی کوتاه می‌شود اما در سلول‌های بنیادی و سرطانی کوتاه نمی‌شود.',
+          'خوشهٔ ژنی آلفاگلوبین روی کروموزوم ۱۱ و خوشهٔ ژنی بتاگلوبین روی کروموزوم ۱۶ قرار گرفته‌اند.'
+        ],
+        correctIndex: 2,
+        clue: 'پرسش به طور همزمان رفتار استثنایی تلومر در سلول‌های بنیادی/سرطانی و جایگاه دقیق خوشه‌های گلوبین را می‌سنجد.',
+        explanation: 'تلومر انتهای کروموزوم‌های خطی شامل توالی TTAGGG (حدود ۱۰–۱۵ kb) است که در تقسیمات عادی کوتاه می‌شود (ساعت مولکولی سلول)، ولی در سلول‌های بنیادی و سرطانی کوتاه نمی‌شود.',
+        optionAnalyses: [
+          'نادرست. طبق ویس استاد صفحهٔ ۷، طول تلومر در بافت‌های مختلف بدن متفاوت است و با اندازه‌گیری چند سلول یک بافت نمی‌توان زمان دقیق مرگ یا طول عمر کل فرد را پیش‌بینی کرد.',
+          'نادرست. در سلول‌های بنیادی و سرطانی تلومر کوتاه نمی‌شود؛ همچنین مطالعات ضدپیری مثل شمشیر دولبه هستند زیرا از یک سو عمر سلول را زیاد می‌کنند و از سوی دیگر خطر سرطانی شدن سلول را افزایش می‌دهند.',
+          'درست. ویژگی‌های توالی و رفتار تلومر در سلول‌های طبیعی در برابر بنیادی/سرطانی دقیقاً منطبق با متن جزوه است.',
+          'نادرست. جایگاه کروموزوم‌ها برعکس است: طبق شکل اسلاید ۲۰، خوشهٔ آلفاگلوبین روی کروموزوم ۱۶ و خوشهٔ بتاگلوبین روی کروموزوم ۱۱ قرار دارد.'
+        ],
+        examTip: 'تلومر (TTAGGG): در سلول بنیادی و سرطانی کوتاه نمی‌شود؛ جلوگیری از کوتاه شدنش شمشیر دولبه (افزایش عمر vs خطر سرطان) است. آلفاگلوبین = کروموزوم ۱۶، بتاگلوبین = کروموزوم ۱۱.',
+        sourceRef: 'جزوهٔ ۱، صفحهٔ ۷، اسلاید ۲۰، ویس استاد و جزوهٔ ۲، صفحهٔ ۱۰'
+      },
+      {
+        id: 10,
+        topic: 'جزوهٔ ۱ • اصطلاحات پایه و الگوهای وراثتی غیرمندلی',
+        stem: 'تفاوت اساسی میان هم‌بارزی (Codominance) و شبه‌بارزی / نیمه‌بارزی (Semidominant) در چیست؟',
+        options: [
+          'در هم‌بارزی هر دو آلل در حالت هموزیگوت صفت حدواسط می‌سازند، اما در نیمه‌بارزی فقط آلل غالب بروز می‌کند.',
+          'در هم‌بارزی آلل‌ها نسبت به هم غالبت کامل دارند و در هتروزیگوت هر دو صفت همزمان و یکسان بروز می‌کنند، اما در نیمه‌بارزی غالبت نسبی بوده و صفت حدواسط ایجاد می‌شود.',
+          'گروه خونی AB نمونه‌ای از نیمه‌بارزی است و رنگ صورتی گل لاله‌عباسی (RW) نمونه‌ای از هم‌بارزی محسوب می‌شود.',
+          'در هر دو الگو، فنوتیپ فرد هتروزیگوت دقیقاً با فنوتیپ یکی از والدین هموزیگوت یکسان است و عوامل محیطی نقشی در فنوتیپ ندارند.'
+        ],
+        correctIndex: 1,
+        clue: 'کلمات کلیدی «غالبت کامل / بروز همزمان و یکسان» در برابر «غالبت نسبی / صفت حدواسط» مرز دقیق جدول اسلاید ۱۷ هستند.',
+        explanation: 'در جدول اسلاید ۱۷ و کادر «Do Not Confuse» صفحهٔ ۹، در هم‌بارزی (مثل گروه خونی AB که هر دو آنتی‌ژن A و B بیان می‌شوند) آلل‌ها غالبت کامل نسبت به هم دارند، اما در نیمه‌بارزی (مثل گل صورتی RW از تلاقی قرمز RR و سفید WW) غالبت نسبی است و صفت حدواسط جدید ظاهر می‌شود.',
+        optionAnalyses: [
+          'نادرست. صفت حدواسط در حالت «هتروزیگوت» و در الگوی «نیمه‌بارزی» ایجاد می‌شود، نه هموزیگوت یا هم‌بارزی.',
+          'درست. تعریف دقیق و تفاوت دو الگو بر اساس اسلاید ۱۷ کاملاً صحیح است.',
+          'نادرست. مثال‌ها جابه‌جا شده‌اند: گروه خونی AB مثال هم‌بارزی و گل صورتی RW مثال نیمه‌بارزی است.',
+          'نادرست. در نیمه‌بارزی فنوتیپ هتروزیگوت (صورتی) حدواسط و متفاوت از هر دو هموزیگوت است؛ ضمن اینکه فنوتیپ حاصل بیان ژن و تعامل با عوامل محیطی است.'
+        ],
+        examTip: 'هم‌بارزی (Codominance) = غالبت کامل، بروز همزمان و یکسان هر دو آلل (گروه AB)؛ نیمه‌بارزی (Semidominant) = غالبت نسبی، صفت حدواسط جدید (گل صورتی RW).',
+        sourceRef: 'جزوهٔ ۱، صفحهٔ ۸ و ۹، اسلاید ۱۷ و ویس استاد'
+      },
+      {
+        id: 11,
+        topic: 'جزوهٔ ۱ • همانندسازی DNA و آنزیم‌های چنگال',
+        stem: 'در جریان همانندسازی DNA در سلول‌های یوکاریوتی، کدام مجموعه عبارات به طور کامل صحیح است؟',
+        options: [
+          'در مرحلهٔ S از ۲۰ تا ۸۰ مبدأ به‌صورت دوسویه و نیمه‌حفاظتی انجام می‌شود؛ dNTP به انتهای 3\'-OH رشتهٔ آغازگر افزوده شده و پیروفسفات آزاد می‌شود.',
+          'در مرحلهٔ G2 و از یک مبدأ واحد انجام می‌شود؛ رشتهٔ پیشرو در جهت 3\' به 5\' و رشتهٔ پیرو در جهت 5\' به 3\' ساخته می‌شوند.',
+          'از سه مدل فرضی، مدل‌های نیمه‌حفاظتی و حفاظتی از نظر زیستی معنادار بوده و قطعات اوکازاکی توسط RNA پلیمراز به هم متصل می‌شوند.',
+          'رشتهٔ پیرو پیوسته ساخته می‌شود و رشتهٔ پیشرو به دلیل محدودیت حرکتی آنزیم و تشکیل لوپ به‌صورت قطعات مجزا سنتز می‌گردد.'
+        ],
+        correctIndex: 0,
+        clue: 'تطبیق همزمان زمان چرخهٔ سلولی (S)، تعداد مبدأ (۲۰–۸۰)، واکنش شیمیایی اتصال نوکلئوتید (آزاد شدن پیروفسفات) و نوع همانندسازی، گزینهٔ درست را می‌سازد.',
+        explanation: 'همانندسازی یوکاریوت‌ها در مرحلهٔ S چرخهٔ سلولی، به‌صورت نیمه‌حفاظتی، دوسویه (Bidirectional) و از ۲۰ تا ۸۰ مبدأ آغاز می‌شود. سنتز همیشه 5\' به 3\' است و با حمله به انتهای 3\'-OH رشتهٔ آغازگر، dNTP متصل و پیروفسفات آزاد می‌شود.',
+        optionAnalyses: [
+          'درست. تمام جزئیات زمان، تعداد مبدأ، جهت و واکنش شیمیایی اسلایدهای ۲۲ تا ۲۵ صحیح است.',
+          'نادرست. زمان وقوع مرحلهٔ S (نه G2) و تعداد مبدأ ۲۰–۸۰ (نه یک) است؛ همچنین هر دو رشتهٔ پیشرو و پیرو همیشه در جهت 5\' به 3\' سنتز می‌شوند.',
+          'نادرست. طبق جدول اسلاید ۲۴، هر دو روش Conservative و Dispersive از نظر زیستی معنادار یافت نشده‌اند و تنها Semi-Conservative واقعی است؛ قطعات اوکازاکی نیز توسط DNA لیگاز به هم متصل می‌شوند.',
+          'نادرست. جای رشتهٔ پیشرو (Leading؛ پیوسته) و رشتهٔ پیرو (Lagging؛ ناپیوسته به علت محدودیت حرکتی آنزیم و تشکیل لوپ) برعکس شده است.'
+        ],
+        examTip: 'همانندسازی: فاز S، نیمه‌حفاظتی (تنها مدل معنادار زیستی)، ۲۰–۸۰ مبدأ، همیشه 5\'→3\'، افزوده شدن dNTP به 3\'-OH و آزاد شدن پیروفسفات، اتصال اوکازاکی با DNA ligase.',
+        sourceRef: 'جزوهٔ ۱، صفحهٔ ۹ و ۱۰، اسلاید ۲۲ تا ۲۷'
+      },
+      {
+        id: 12,
+        topic: 'جزوهٔ ۱ • دگمای مرکزی، رونویسی و پردازش انتهای ۵\' و ۳\'',
+        stem: 'کدام گزینه دربارهٔ دگمای مرکزی زیست‌شناسی مولکولی و محافظت از رونوشت اولیهٔ mRNA صحیح است؟',
+        options: [
+          'مسیر DNA → RNA → Protein همیشه یک‌طرفه است و هیچ ویروسی قادر به ساخت DNA از روی RNA و ادغام آن در ژنوم میزبان نیست.',
+          'رونوشت اولیه (pre-mRNA) به دلیل پیچیدن به دور هیستون‌ها در برابر اگزونوکلئازها مقاوم است و نیازی به مصرف ATP برای سنتز ندارد.',
+          'کلاهک 5\' با پیوند فسفودی‌استر معمولی اضافه می‌شود و دم پلی A به طول حدود ۲۰ تا ۲۵ باز آدنین در انتهای 5\' قرار می‌گیرد.',
+          'رونویسی معکوس توسط آنزیم RT رتروویروس‌ها در صورت ادغام در ژن‌های کلیدی میزبان (مثل پروتوآنکوژن‌ها) می‌تواند باعث انکوژنزیس شود؛ همچنین کلاهک 5\' و دم پلی A (~۲۰۰) هم نقش حفاظتی و هم نقش سیگنال انتقال و ترجمه دارند.'
+        ],
+        correctIndex: 3,
+        clue: 'پرسش هم استثنای ستاره‌دار دگمای مرکزی (ویس ص ۱۰) و هم دوگانهٔ نقش کلاهک/دم پلی A (ویس ص ۱۱) را هدف گرفته است.',
+        explanation: 'مسیر دگمای مرکزی در رتروویروس‌های دارای Reverse Transcriptase معکوس می‌شود و ادغام DNA ویروسی در پروتوآنکوژن‌ها می‌تواند سرطان‌زایی (انکوژنزیس) ایجاد کند. از سوی دیگر، pre-mRNA فاقد هیستون است و با صرف ATP ساخته می‌شود؛ بنابراین کلاهک 5\' (پیوند تری‌فسفاتهٔ غیرمعمول) و دم پلی A (حدود ۲۰۰–۲۵۰ باز A در 3\') فوراً برای حفاظت و سیگنال‌دهی انتقال و شروع ترجمه اضافه می‌شوند.',
+        optionAnalyses: [
+          'نادرست. طبق ویس استاد ص ۱۰ و اسلاید ۲۸، این مسیر همیشه یک‌طرفه نیست و رتروویروس‌ها با آنزیم RT از RNA، مولکول DNA ساخته و در ژنوم میزبان ادغام (Integration) می‌کنند.',
+          'نادرست. طبق ویس استاد ص ۱۱، RNA فاقد هیستون است و سلول برای ساخت آن ATP مصرف کرده؛ به همین علت بلافاصله پردازش می‌شود تا از تخریب اگزونوکلئازها و اندونوکلئازها در امان بماند.',
+          'نادرست. کلاهک 5\' پیوند تری‌فسفاتهٔ غیرمعمول دارد و دم پلی A حدود ۲۰۰ تا ۲۵۰ باز آدنین در انتهای 3\' (نه 5\') است.',
+          'درست. هر دو بخش مربوط به رتروویروس‌ها/انکوژنزیس و نقش حفاظتی-سیگنالی کلاهک 5\' و دم پلی A کاملاً مطابق جزوه است.'
+        ],
+        examTip: 'pre-mRNA فاقد هیستون است؛ کلاهک 5\' (پیوند تری‌فسفات غیرمعمول) و دم پلی A در 3\' (~۲۰۰–۲۵۰ A) هر دو هم سپر حفاظتی و هم سیگنال خروج به سیتوپلاسم و شروع ترجمه‌اند.',
+        sourceRef: 'جزوهٔ ۱، صفحهٔ ۱۰ و ۱۱، اسلاید ۲۸–۳۲ و ویس استاد'
+      },
+      {
+        id: 13,
+        topic: 'جزوهٔ ۱ • پیرایش mRNA، مرزهای اینترون و پیرایش جایگزین',
+        stem: 'دربارهٔ پیرایش (Splicing) و نقش‌های اینترون‌ها، کدام عبارت دقیق‌تر است؟',
+        options: [
+          'در انتهای 5\' اینترون روی رشتهٔ کدکنندهٔ DNA توالی GU و در رونوشت RNA توالی GT قرار دارد و انتهای 3\' در هر دو AG است.',
+          'پیرایش mRNA توسط tRNA و آنزیم DNA لیگاز انجام می‌شود و در پیرایش جایگزین ضروری است تمام اگزون‌ها به ترتیب کنار هم قرار گیرند.',
+          'اینترون‌ها می‌توانند سپر حفاظتی اگزون‌ها در برابر جهش باشند، برخی پس از حذف به miRNA تنظیمی تبدیل می‌شوند و پیرایش جایگزین تولید بیش از ۳۰۰ هزار نوع پروتئین از ۲۰–۲۵ هزار ژن را ممکن می‌سازد.',
+          'اینترون‌ها کاملاً بدون فایده (Junk) هستند و تنها در شرایط پاتولوژیک و بیماری‌های سرطانی از روی DNA رونویسی می‌شوند.'
+        ],
+        correctIndex: 2,
+        clue: 'تجمیع سه نکتهٔ کلیدی اسلاید ۳۳–۳۴ و ویس استاد (سپر حفاظتی جهش، منشأ miRNA، و نسبت ۲۰–۲۵ هزار ژن به >۳۰۰ هزار پروتئین) در یک گزینه جمع شده است.',
+        explanation: 'طبق اسلاید ۳۳ و ۳۴ و ویس استاد صفحهٔ ۱۲، اینترون‌ها بی‌فایده نیستند: به دلیل طول زیاد بیشتر جهش‌ها در آن‌ها رخ داده و اگزون‌ها سالم می‌مانند؛ پس از حذف شدن، برخی به miRNA تبدیل شده و با دوختن/اتصال مکمل به mRNA ترجمه را متوقف می‌کنند؛ و پیرایش جایگزین (حذف انتخابی برخی اگزون‌ها) یک پدیدهٔ نرمال است که از ۲۰–۲۵ هزار ژن بیش از ۳۰۰ هزار پروتئین متنوع می‌سازد.',
+        optionAnalyses: [
+          'نادرست. طبق نکتهٔ تکمیلی امری (ص ۱۲)، جای GT و GU برعکس شده است: ابتدای اینترون روی رشتهٔ کدکنندهٔ DNA با GT و در رونوشت RNA با GU مشخص می‌شود (و انتهای پذیرنده در هر دو AG است).',
+          'نادرست. پیرایش توسط snRNA کوچک و پروتئین‌های مربوطه انجام می‌شود؛ همچنین در پیرایش جایگزین لزومی ندارد همهٔ اگزون‌ها به ترتیب کنار هم قرار گیرند (مثلاً اتصال ۱-۲-۴-۵ بدون اگزون ۳).',
+          'درست. هر سه گزاره با متن اسلایدها و ویس استاد صفحهٔ ۱۲ انطباق کامل دارد.',
+          'نادرست. اینترون‌ها به طور طبیعی و همیشگی در رونویسی اولیه حضور دارند و دارای نقش‌های تکاملی، ساختاری، حفاظتی و تنظیمی مهمی هستند.'
+        ],
+        examTip: 'جایگاه دهندهٔ اینترون در DNA = GT و در RNA = GU؛ جایگاه پذیرنده در هر دو = AG. پیرایش توسط snRNA انجام می‌شود و پیرایش جایگزین >۳۰۰ هزار پروتئین از ۲۰–۲۵ هزار ژن می‌سازد.',
+        sourceRef: 'جزوهٔ ۱، صفحهٔ ۱۲، اسلاید ۳۲–۳۴، ویس استاد و نکتهٔ امری'
+      },
+      {
+        id: 14,
+        topic: 'جزوهٔ ۱ • ترجمه، ریبوزوم و استثناهای کد ژنتیکی',
+        stem: 'کدام عبارت دربارهٔ فرایند ترجمه و کد ژنتیکی در سلول‌های انسانی صحیح است؟',
+        options: [
+          'ترجمه منحصراً در سیتوپلاسم رخ می‌دهد و زیرواحد بزرگ ریبوزوم آغازگر فرایند ترجمه است.',
+          'در ترجمهٔ میتوکندری انسان کدون UGA به‌جای پیام پایان برای تریپتوفان خوانده می‌شود و بازوی پذیرندهٔ tRNA دارای توالی CCA در انتهای 3\' است.',
+          'جایگاه A ریبوزوم محل پلی‌پپتید در حال ساخت، جایگاه P محل ورود آمینواسید جدید و کدون آغاز در شکل جدول، UAG است.',
+          'در ساختار برگ شبدری tRNA، کدون UGG روی tRNA با آنتی‌کدون ACC روی mRNA جفت می‌شود.'
+        ],
+        correctIndex: 1,
+        clue: 'کلمهٔ «میتوکندری انسان» و «UGA» همراه با «CCA در انتهای 3\'» مستقیماً نکتهٔ امری و اسلاید ۳۸ صفحهٔ ۱۳ را نشانه رفته است.',
+        explanation: 'طبق نکتهٔ تکمیلی امری (ص ۱۳)، در کد استاندارد UGA کدون پایان است، اما در ترجمهٔ میتوکندری انسان همین کدون برای تریپتوفان (Trp) خوانده می‌شود. همچنین در اسلاید ۳۸ بازوی پذیرندهٔ tRNA دارای جایگاه اتصال آمینواسید CCA در انتهای 3\' است.',
+        optionAnalyses: [
+          'نادرست. طبق کادر High-yield اسلاید ۳۷، رونویسی و ترجمه درون میتوکندری نیز رخ می‌دهد (دارای DNA حلقوی و ریبوزوم اختصاصی)؛ همچنین زیرواحد «کوچک» ریبوزوم آغازگر ترجمه است.',
+          'درست. هر دو نکتهٔ استثنای کد UGA در میتوکندری و توالی CCA در انتهای 3\' بازوی پذیرندهٔ tRNA کاملاً صحیح است.',
+          'نادرست. جایگاه A برای آمینواسید و جایگاه P برای پلی‌پپتید در حال ساخت است (E جایگاه سوم)؛ کدون آغاز نیز AUG (Met) است و UAG یکی از سه کدون پایان (UAA, UAG, UGA) است.',
+          'نادرست. جای کدون و آنتی‌کدون عوض شده است: کدون (UGG) روی mRNA و آنتی‌کدون (ACC) روی tRNA قرار دارد.'
+        ],
+        examTip: 'زیرواحد کوچک آغازگر ترجمه است؛ جایگاه A = آمینواسید، P = پلی‌پپتید؛ کدون آغاز = AUG؛ کدون‌های پایان = UAA, UAG, UGA (ولی UGA در میتوکندری انسان = تریپتوفان!).',
+        sourceRef: 'جزوهٔ ۱، صفحهٔ ۱۳، اسلاید ۳۶–۳۸ و نکتهٔ امری'
+      },
+      {
+        id: 15,
+        topic: 'جزوهٔ ۱ • تغییرات پس از ترجمه (PTM)',
+        stem: 'کدام تطبیق بین نوع تغییر پس از ترجمه و مکانیسم یا مثال آن نادرست است؟',
+        options: [
+          'یوبیکوئیتیناسیون: اتصال گروه استیل به انتهای N یا ریشهٔ لیزین برای تشکیل ساختار چهارم پروتئین.',
+          'شکاف پروتئولیتیک: تبدیل پروانسولین به انسولین فعال که در بسیاری از پروتئین‌های ترشحی دیده می‌شود.',
+          'پیوند دی‌سولفید: اتصال کووالان اتم‌های S بین دو ریشهٔ آمینواسید سیستئین.',
+          'فولدینگ (تاخوردگی): کمک پروتئین‌های شپرون برای ایجاد ساختارهای دوم، سوم و در صورت چندزنجیره‌ای بودن، ساختار چهارم.'
+        ],
+        correctIndex: 0,
+        clue: 'به نام تغییر (یوبیکوئیتیناسیون) در برابر مکانیسم نوشته‌شده (گروه استیل و ساختار چهارم) توجه کنید.',
+        explanation: 'طبق جدول اسلاید ۴۰ و ۴۱ (صفحهٔ ۱۴)، یوبیکوئیتیناسیون عبارت است از افزودن پروتئین کوچک یوبیکوئیتین به ریشهٔ لیزین برای «تخریب» پروتئین؛ در حالی که افزودن گروه استیل به انتهای N یا لیزین «استیلاسیون» نام دارد و ایجاد ساختار چهارم بر عهدهٔ «فولدینگ با چپرون‌ها» است.',
+        optionAnalyses: [
+          'درست (گزینهٔ نادرست علمی که باید انتخاب شود). این تعریف ترکیبی نادرست از استیلاسیون و فولدینگ است، نه یوبیکوئیتیناسیون (که برای تخریب است).',
+          'نادرست (این تطبیق صحیح است). بسیاری از پروتئین‌های ترشحی مثل انسولین برای فعال شدن نیازمند برش آنزیمی (پروتئولیتیک) هستند.',
+          'نادرست (این تطبیق صحیح است). طبق اسلاید ۴۱، پیوند دی‌سولفید اتصال کووالان اتم‌های گوگرد (S) دو ریشهٔ سیستئین است.',
+          'نادرست (این تطبیق صحیح است). زنجیرهٔ پلی‌پپتیدی بلافاصله پس از سنتز عملکرد زیستی ندارد و با چپرون‌ها تاخوردگی صحیح و ساختار دوم/سوم/چهارم می‌یابد.'
+        ],
+        examTip: 'یوبیکوئیتیناسیون = اتصال به لیزین برای تخریب؛ استیلاسیون = استیل به انتهای N یا لیزین؛ فسفریلاسیون = سرین/ترئونین/تیروزین؛ دی‌سولفید = دو سیستئین؛ پروتئولیتیک = پروانسولین ← انسولین.',
+        sourceRef: 'جزوهٔ ۱، صفحهٔ ۱۴، اسلاید ۴۰–۴۱ و ویس استاد'
+      },
+      {
+        id: 16,
+        topic: 'جزوهٔ ۱ • تنظیم بیان ژن، پروموتر، افزاینده و سیس/ترانس',
+        stem: 'دربارهٔ تنظیم بیان ژن در سطح رونویسی در یوکاریوت‌ها، کدام گزینه صحیح است؟',
+        options: [
+          'RNA پلیمراز II مستقیماً توالی TATA box در فاصلهٔ 80 bp پس از نقطهٔ شروع رونویسی را شناسایی و به آن متصل می‌شود.',
+          'توالی‌های افزاینده (Enhancer) حتماً باید در سمت 5\' و بلافاصله کنار پروموتر قرار گیرند تا بتوانند رونویسی را تحریک کنند.',
+          'تغییر در یک عنصر سیس (Cis-acting) می‌تواند بیان هر دو نسخهٔ ژن (پدری و مادری) را همزمان تغییر دهد.',
+          'DNA بین افزاینده و راه‌انداز حلقه‌زنی (loops out) می‌کند تا فعال‌کننده‌های متصل به افزاینده مستقیماً با عوامل رونویسی عمومی یا RNA پلیمراز برهم‌کنش دهند.'
+        ],
+        correctIndex: 3,
+        clue: 'کلمات «حلقه‌زنی (loops out)» و «برهم‌کنش مستقیم فعال‌کننده‌ها با عوامل رونویسی عمومی/RNA پلیمراز» دقیقاً از کادر High-yield اسلاید ۴۴ گرفته شده‌اند.',
+        explanation: 'توالی افزاینده می‌تواند چند کیلوباز (several kb) دورتر از جایگاه شروع، در سمت 5\' یا 3\' قرار گیرد و با خم شدن و حلقه‌زنی DNA (به کمک پروتئین خم‌کننده و پروتئین‌های واسطه‌ای)، پروتئین‌های فعال‌کننده و کوآکتیواتورها را به عوامل رونویسی عمومی یا RNA پلیمراز II روی پروموتر (TATA box) می‌رساند.',
+        optionAnalyses: [
+          'نادرست. سه خطا دارد: (۱) RNA پلیمراز مستقیماً به پروموتر متصل نمی‌شود بلکه ابتدا Transcription Factors متصل می‌شوند؛ (۲) TATA box در فاصلهٔ 25 bp (نه 80 bp؛ 80 bp برای CAAT box است) قرار دارد؛ (۳) بالادست یعنی «قبل» از نقطهٔ شروع رونویسی، نه پس از آن.',
+          'نادرست. Enhancer می‌تواند چند کیلوباز دورتر (quite distant) و در هر دو سمت 5\' یا 3\' قرار داشته باشد.',
+          'نادرست. طبق نکتهٔ تکمیلی امری (ص ۱۵)، تغییر یک توالی تنظیمی سیس تنها بیان همان نسخهٔ ژن روی همان مولکول DNA را تغییر می‌دهد؛ این عامل رونویسی ترانس (Trans-acting) است که می‌تواند بر هر دو نسخهٔ ژن اثر بگذارد.',
+          'درست. مکانیسم حلقه‌زنی DNA برای اتصال افزاینده و راه‌انداز دقیقاً مطابق اسلاید ۴۳ و ۴۴ است.'
+        ],
+        examTip: 'TATA box در 25 bp- و CAAT box در 80 bp- (بالادست)؛ Enhancer در فاصلهٔ چند kb در سمت 5\' یا 3\' با loops out عمل می‌کند؛ سیس = فقط همان نسخه، ترانس = هر دو نسخه.',
+        sourceRef: 'جزوهٔ ۱، صفحهٔ ۱۵ و ۱۶، اسلاید ۴۳–۴۴، ویس استاد و نکتهٔ امری'
+      },
+      {
+        id: 17,
+        topic: 'جزوهٔ ۱ • ژن‌های کاذب (Pseudogenes)',
+        stem: 'پژوهشگران در توالی ژنومی یک ژن کاذب (Pseudogene) متوجه شدند که این توالی فاقد هرگونه اینترون است و راه‌انداز (Promoter) ژن مادر را نیز ندارد. کدام نتیجه‌گیری قطعی است؟',
+        options: [
+          'این ژن کاذب حتماً از مسیر مضاعف‌شدگی ژنی (Gene Duplication) و سپس جهش در اگزون‌ها به وجود آمده است.',
+          'این ژن کاذب هنوز قادر به تولید مقدار کمی پروتئین ساختاری است، اما از نظر فنوتیپی خاموش باقی می‌ماند.',
+          'این ژن کاذب از مسیر رونویسی معکوس mRNA بالغ پردازش‌شده (Processed pseudogene) ایجاد شده است.',
+          'عدم وجود اینترون نشان می‌دهد که این توالی قبل از ایجاد ژن مادر در تکامل وجود داشته و یک عنصر LINE است.'
+        ],
+        correctIndex: 2,
+        clue: 'دو سرنخ «فاقد هرگونه اینترون» و «راه‌انداز ژن مادر را ندارد» هر دو به یک منشأ واحد در اسلاید ۴۵، ویس استاد و نکتهٔ امری اشاره می‌کنند.',
+        explanation: 'طبق ویس استاد و نکتهٔ تکمیلی امری در صفحهٔ ۱۶، اگر در توالی ژنومی یک سودوژن اینترون وجود نداشته باشد، می‌توان با قطعیت نتیجه گرفت که از مکانیسم دوم (Processed pseudogene / Retrotransposition) یعنی رونویسی معکوس از روی mRNA بالغ (که اینترون‌هایش حذف شده و فاقد راه‌انداز ژن مادر است) به وجود آمده است.',
+        optionAnalyses: [
+          'نادرست. ژن کاذب حاصل از مضاعف‌شدگی ژنی (Duplicated pseudogene) کپی کامل ژن ساختاری است و اینترون‌هایش را حفظ می‌کند (و با جهش در توالی رمزدار یا تنظیمی خاموش می‌شود).',
+          'نادرست. ژن‌های کاذب به هیچ وجه رونویسی نمی‌شوند و پروتئینی تولید نمی‌کنند.',
+          'درست. نبود اینترون دلیل قطعی ایجاد از mRNA پردازش‌شده توسط آنزیم رونویسی معکوس است و به همین دلیل پروموتر ژن مادر نیز در mRNA حضور نداشته تا کپی شود.',
+          'نادرست. ربطی به قدمت تکاملی قبل از ژن مادر یا LINE ندارد؛ منشأ آن mRNA بالغ ژن مادر است.'
+        ],
+        examTip: 'سودوژن بدون اینترون و بدون پروموتر ژن مادر = قطعاً Processed pseudogene (حاصل رونویسی معکوس mRNA بالغ)؛ سودوژن دارای اینترون = Duplicated pseudogene.',
+        sourceRef: 'جزوهٔ ۱، صفحهٔ ۱۶، اسلاید ۴۵، ویس استاد و نکتهٔ امری'
+      },
+      {
+        id: 18,
+        topic: 'جزوهٔ ۲ • تعریف، پیامدها و تخمین محاسباتی جهش',
+        stem: 'بر اساس محاسبات نرخ جهش در جزوهٔ دوم، اگر با وجود ۶ × ۱۰¹⁴ خطای سالانه (۶۰ میلیارد خطا در ۲ ساعت)، سیستم ترمیم DNA از کار بیفتد یا کارایی خود را از دست بدهد، کدام پیامد رخ می‌دهد و مثال تکاملی از دست رفتن عملکرد در انسان کدام است؟',
+        options: [
+          'انسان با همین سرعت تقسیم به حیات عادی ادامه می‌دهد؛ مثال از دست رفتن عملکرد، ساخت ویتامین D در پوست است.',
+          'انسان بیش از چند روز یا چند هفته زنده نمی‌ماند؛ مثال از دست رفتن عملکرد در تکامل، از بین رفتن توانایی ساخت ویتامین C در کبد است.',
+          'در هر تقسیم سلولی تنها یک خطا در کل ژنوم رخ می‌دهد که بی‌خطر است؛ مثال تکاملی آن ناتوانی در ساخت هموگلوبین است.',
+          'تمام خطاها در مرحلهٔ متافاز بدون نیاز به توقف چرخه اصلاح می‌شوند؛ مثال تکاملی آن افزایش ساخت ویتامین C با افزایش سن است.'
+        ],
+        correctIndex: 1,
+        clue: 'پرسش عدد محاسباتی «۶۰ میلیارد خطا در ۲ ساعت» را با نتیجهٔ توقف سیستم ترمیم و مثال «ویتامین C» در ویس صفحهٔ ۲ جزوهٔ دوم پیوند داده است.',
+        explanation: 'طبق ویس استاد صفحهٔ ۲ جزوهٔ دوم، در هر تقسیم سلولی (۶×۱۰⁹ باز با نرخ خطای ۱ در ۱۰⁹) حدود ۶ خطا رخ می‌دهد و در ۱۰¹⁴ سلول بدن در ۲ ساعت حدود ۶۰ میلیارد خطا اتفاق می‌افتد. بدون سیستم ترمیم، انسان بیش از چند روز یا چند هفته زنده نمی‌ماند. همچنین انسان‌های امروزی به واسطهٔ جهش در ژن آخرین مرحلهٔ آنزیم سازندهٔ ویتامین C در کبد، توانایی ساخت آن را از دست داده‌اند.',
+        optionAnalyses: [
+          'نادرست. بدون ترمیم انسان بیش از چند روز یا چند هفته زنده نمی‌ماند و مثال جزوه ویتامین C (نه D) است.',
+          'درست. هر دو بخش مطابق ویس استاد صفحهٔ ۲ جزوهٔ دوم است.',
+          'نادرست. نرخ خطا ۱ در هر ۱۰⁹ باز است و چون فرد حدود ۶×۱۰⁹ جفت باز دارد، در هر تقسیم ۶ خطا (نه ۱ خطا) رخ می‌دهد.',
+          'نادرست. سیستم ترمیم پیش از تقسیم، سلول را متوقف می‌کند تا آسیب اصلاح شود و جهش ویتامین C باعث از بین رفتن ساخت آن در کبد شده است.'
+        ],
+        examTip: '۶×۱۰⁹ bp × خطای ۱۰⁻⁹ = ۶ خطا در هر تقسیم ← در ۱۰¹⁴ سلول = ۶۰ میلیارد خطا در ۲ ساعت؛ بدون ترمیم مرگ ظرف چند روز/هفته. مثال تکاملی: جهش ژن سازندهٔ ویتامین C در کبد.',
+        sourceRef: 'جزوهٔ ۲، صفحهٔ ۲، اسلاید ۲ و ۳ و ویس استاد'
+      },
+      {
+        id: 19,
+        topic: 'جزوهٔ ۲ • جهش سوماتیک/ژرم‌لاین، ترانزیشن/ترانسورژن و حذف/درج',
+        stem: 'کدام گزینه دربارهٔ رده‌بندی جهش‌ها بر اساس سلول منشأ و نوع تغییر توالی نادرست است؟',
+        options: [
+          'در جهش ترانسورژن (Transversion) یک پورین با پورین دیگر (A ↔ G) جایگزین می‌شود و فراوانی آن از ترانزیشن بیشتر است.',
+          'سرطان‌های ارثی در سنین پایین‌تر بروز می‌کنند، زیرا فرد از بدو تولد در تمام سلول‌های بدنش یک آلل جهش‌یافته دارد و با جهش دوم، سرطان القا می‌شود.',
+          'جهش‌های سوماتیک در سلول‌های غیرزایشی مثل پوست (در اثر سولار یا سیگار ← ملانوما) رخ می‌دهند و به نسل بعد منتقل نمی‌شوند.',
+          'منشأ بسیاری از جهش‌های حذف (Deletion) و درج (Insertion) کراسینگ اوور نابرابر است که نمونه‌های آن نوروپاتی ارثی و نوروپاتی حسی-حرکتی نوع 1a هستند.'
+        ],
+        correctIndex: 0,
+        clue: 'به تعریف و مقایسهٔ فراوانی «ترانسورژن» و «ترانزیشن» در اسلاید ۵ و کادر Do Not Confuse دقت کنید.',
+        explanation: 'تعریف گزینهٔ «الف» مربوط به «ترانزیشن (Transition)» است، نه ترانسورژن! در ترانزیشن، پورین با پورین (A↔G) یا پیریمیدین با پیریمیدین (T↔C) جایگزین می‌شود و فراوانی آن از ترانسورژن (پورین↔پیریمیدین) بیشتر است.',
+        optionAnalyses: [
+          'درست (گزینهٔ نادرست علمی که باید انتخاب شود). جایگزینی پورین با پورین «ترانزیشن» است و ترانزیشن فراوانی بیشتری از ترانسورژن دارد.',
+          'نادرست (این گزاره صحیح است). طبق ویس استاد صفحهٔ ۳، داشتن جهش اولیهٔ ژرم‌لاین در تمام سلول‌ها باعث می‌شود با یک جهش دوم (مثلاً اثر سیگار)، سرطان ارثی زودتر ظاهر شود.',
+          'نادرست (این گزاره صحیح است). جهش‌های سوماتیک قابل توارث نیستند و به بافت تومور (مثل ملانوما در پوست) محدود می‌مانند.',
+          'نادرست (این گزاره صحیح است). کراسینگ اوور نابرابر یک کروموزوم را دچار Deletion (مثل نوروپاتی ارثی) و دیگری را دچار Insertion (مثل نوروپاتی حسی-حرکتی نوع 1a) می‌کند.'
+        ],
+        examTip: 'Transition (پورین↔پورین یا پیریمیدین↔پیریمیدین) فراوان‌تر از Transversion (پورین↔پیریمیدین) است. سوماتیک = غیرقابل توارث؛ ژرم‌لاین = در گامت و قابل توارث (بروز زودتر سرطان ارثی).',
+        sourceRef: 'جزوهٔ ۲، صفحهٔ ۳، اسلاید ۴–۶ و ویس استاد'
+      },
+      {
+        id: 20,
+        topic: 'جزوهٔ ۲ • پلیمورفیسم و مارکرهای ژنتیکی',
+        stem: 'برای آنکه یک تغییر توالی نوکلئوتیدی در جمعیت به‌عنوان «پلیمورفیسم» طبقه‌بندی شود و در پزشکی قانونی یا تست ابوت کاربرد داشته باشد، کدام شرایط و ابزارها مطرح‌اند؟',
+        options: [
+          'باید اثر فنوتیپی بیماری‌زای خفیف ایجاد کند و فراوانی آن در جمعیت کمتر از ۱٪ باشد؛ از SNP برای بررسی ۱۷–۱۸ ناحیه استفاده می‌شود.',
+          'بدون اثر آشکار بر فنوتیپ و با فراوانی بیش از ۱۰٪ در جامعه باشد؛ RFLP مخفف تکرارهای کوتاه پشت‌سرهم است.',
+          'پاسخ ایمنی یکسان اعضای خانواده در برابر ویروس‌ها را تضمین می‌کند و فقط در نواحی کدکنندهٔ اگزونی رخ می‌دهد.',
+          'بدون اثر آشکار بر فنوتیپ و با فراوانی آلل بیش از ۱٪ در جامعه باشد؛ در تست ابوت و پزشکی قانونی از بررسی حدود ۱۷ تا ۱۸ ناحیهٔ مارکرهای STR (تکرارهای ۳ تا ۴ نوکلئوتیدی) استفاده می‌شود.'
+        ],
+        correctIndex: 3,
+        clue: 'حد آستانهٔ «بیش از ۱٪»، «بدون اثر آشکار بر فنوتیپ» و «۱۷ تا ۱۸ ناحیه STR» معیارهای دقیق اسلاید ۷ و ویس صفحهٔ ۴ هستند.',
+        explanation: 'پلیمورفیسم تنوع توالی بدون اثر آشکار بر فنوتیپ است که فراوانی آلل آن در یک جایگاه ژنی خاص در بیش از ۱٪ جامعه وجود دارد (و می‌تواند باعث تفاوت پاسخ ایمنی اعضای خانواده به ویروس کرونا شود). میکروماهواره‌ها (STR) تکرارهای ۳ تا ۴ نوکلئوتیدی مثل TTAG هستند که با بررسی ۱۷–۱۸ ناحیه در تست ابوت و پزشکی قانونی به کار می‌روند.',
+        optionAnalyses: [
+          'نادرست. پلیمورفیسم اثر آشکار بر فنوتیپ ندارد و فراوانی آن باید «بیش از ۱٪» باشد (کمتر از ۱٪ و دارای اثر، به جهش مربوط می‌شود)؛ بررسی ۱۷–۱۸ ناحیه نیز با STR است، نه SNP.',
+          'نادرست. حد آستانه «بیش از ۱٪» است نه ۱۰٪؛ همچنین RFLP مخفف Restriction Fragment Length Polymorphism (تفاوت طول قطعات حاصل از برش) است، نه تکرارهای کوتاه.',
+          'نادرست. برعکس، تفاوت پاسخ ایمنی اعضای یک خانواده در برابر ویروس کرونا ناشی از همین پلیمورفیسم ژن‌های سیستم ایمنی است.',
+          'درست. تعریف، حد آستانه (>۱٪) و مشخصات کاربردی STR کاملاً مطابق اسلاید ۷ و ویس استاد است.'
+        ],
+        examTip: 'پلیمورفیسم = بدون اثر آشکار بر فنوتیپ + فراوانی >۱٪ در جامعه. RFLP (طول قطعات برش)، VNTR، STR (میکروماهواره ۳–۴ bp، بررسی ۱۷–۱۸ ناحیه در تست ابوت) و SNP (تک‌نوکلئوتیدی).',
+        sourceRef: 'جزوهٔ ۲، صفحهٔ ۴، اسلاید ۷ و ویس استاد'
+      },
+      {
+        id: 21,
+        topic: 'جزوهٔ ۲ • اثرات ساختمانی جهش‌ها',
+        stem: 'اگر در ناحیهٔ کدکنندهٔ یک ژن، ۲ نوکلئوتید حذف شود و در ژنی دیگر کدون پایان UAA به CAA تغییر یابد، به‌ترتیب چه نوع جهش‌هایی رخ داده و پیامد هر یک چیست؟',
+        options: [
+          'جهش بی‌معنی (تولید پروتئین کوتاه‌تر) و جهش خاموش (عدم تغییر آمینواسید).',
+          'جهش بدمعنی (جایگزینی یک آمینواسید) و جهش پیرایش (حذف اینترون).',
+          'جهش تغییر چارچوب (به‌هم‌ریختگی قالب خواندن و از دست رفتن عملکرد پروتئین) و جهش Run-on (ادامهٔ ترجمه به‌جای توقف در کدون پایان).',
+          'جهش مترادف (تغییر یکسان آمینواسیدها) و جهش پروموتر (کاهش تعداد رونوشت‌های RNA).'
+        ],
+        correctIndex: 2,
+        clue: '«حذف ۲ نوکلئوتید» (غیرمضرب ۳) و «تغییر کدون پایان UAA به CAA» دقیقاً دو مورد جدول اسلاید ۸ تا ۱۰ هستند.',
+        explanation: 'حذف یا اضافه شدن تعداد نوکلئوتیدهایی که مضرب ۳ نباشند (مثل ۱، ۲، ۴ یا ۵) باعث جهش تغییر چارچوب (Frameshift) می‌شود که خطرناک‌ترین نوع جهش بوده و معمولاً عملکرد پروتئین را از بین می‌برد. همچنین تغییر کدون پایان UAA به CAA (کدکنندهٔ Glu در شکل 9d) جهش Run-on است که ترجمه پس از کدون پایان ادامه می‌یابد.',
+        optionAnalyses: [
+          'نادرست. جهش بی‌معنی با ایجاد کدون پایان زودرس (UAA, UAG, UGA) اتفاق می‌افتد و جهش خاموش هیچ تغییری در آمینواسید ایجاد نمی‌کند.',
+          'نادرست. جهش بدمعنی جایگزینی یک آمینواسید با آمینواسید دیگر است (مثل Gly به Ser) و جهش پیرایش در مرزهای GT و AG رخ می‌دهد و باعث ابقای اینترون و حذف اگزون می‌شود.',
+          'درست. حذف غیرمضرب ۳ = Frameshift و تغییر UAA به CAA = Run-on مطابق شکل‌های 9d و 10d.',
+          'نادرست. جهش مترادف همان خاموش است (مثلاً تغییر TTC به TTG در DNA برای لیزین) و جهش پروموتر مقدار بیان ژن را تغییر می‌دهد (مثلاً ۲۰ نسخه به‌جای ۱۰۰ نسخه).'
+        ],
+        examTip: 'حذف/درج غیرمضرب ۳ = Frameshift (خطرناک‌ترین)؛ UAA→CAA = Run-on (ادامه ترجمه)؛ ایجاد UAA/UAG/UGA = Nonsense؛ تغییر یک آمینواسید = Missense؛ بدون تغییر آمینواسید = Silent.',
+        sourceRef: 'جزوهٔ ۲، صفحهٔ ۵، اسلاید ۸–۱۰ و ویس استاد'
+      },
+      {
+        id: 22,
+        topic: 'جزوهٔ ۲ • کم‌خونی داسی‌شکل (Sickle Cell Anemia)',
+        stem: 'کدام ویژگی دربارهٔ مبنای مولکولی، الگوی توارث و تظاهر بالینی کم‌خونی داسی‌شکل صحیح است؟',
+        options: [
+          'جهش تغییر چارچوب در موقعیت ششم زنجیرهٔ آلفای هموگلوبین باعث جایگزینی گلوتامیک اسید به جای والین می‌شود.',
+          'تبدیل کدون GAG به GTG در موقعیت ششم زنجیرهٔ بتا (جایگزینی والین به‌جای گلوتامیک اسید/گلوتامین) باعث چسبیدن هموگلوبین S در اکسیژن پایین و انسداد عروق می‌شود؛ افراد هتروزیگوت در برابر مالاریا مقاوم‌ترند.',
+          'این بیماری الگوی توارث اتوزومال غالب دارد و هر مولکول هموگلوبین طبیعی دارای ۲ جایگاه اتصال اکسیژن و ۴ زنجیرهٔ بتاست.',
+          'داسی شدن گلبول‌های قرمز تنها در سطوح بالای اکسیژن رخ می‌دهد و باعث افزایش اکسیژن‌رسانی در ارتفاعات می‌شود.'
+        ],
+        correctIndex: 1,
+        clue: 'تطبیق زنجیرهٔ مکانیسم (GAG به GTG، زنجیرهٔ بتا، جایگاه ۶، اکسیژن پایین) همراه با نکتهٔ مقاومت هتروزیگوت‌ها به مالاریا.',
+        explanation: 'هموگلوبین طبیعی دارای ۲ زنجیرهٔ α و ۲ زنجیرهٔ β با ۴ جایگاه اتصال اکسیژن است. در کم‌خونی داسی‌شکل (الگوی مغلوب)، جهش بدمعنی GAG → GTG در کدون ششم زنجیرهٔ β والین را جایگزین گلوتامیک اسید (یا گلوتامین در متن اسلاید ۱۲) می‌کند. در سطوح پایین اکسیژن، هموگلوبین‌های S به هم چسبیده، رشته می‌سازند و گلبول را داسی و چسبنده می‌کنند. افراد هتروزیگوت سالم و مقاوم به مالاریا هستند.',
+        optionAnalyses: [
+          'نادرست. نوع جهش «بدمعنی» (نه تغییر چارچوب) و در زنجیرهٔ «بتا» (نه آلفا) است و والین به‌جای گلوتامیک اسید قرار می‌گیرد (نه برعکس).',
+          'درست. تمام اجزای مکانیسم مولکولی، توارث مغلوب و مقاومت به مالاریا در ویس استاد و اسلایدهای ۱۱–۱۲ تأیید شده است.',
+          'نادرست. الگوی توارث مغلوب است و هموگلوبین طبیعی ۴ جایگاه اکسیژن، ۲ زنجیرهٔ α و ۲ زنجیرهٔ β دارد.',
+          'نادرست. برعکس، هموگلوبین S در سطوح «پایین» اکسیژن پلیمریزه می‌شود و در ارتفاعات هیپوکسی شدید تهدیدکنندهٔ حیات ایجاد می‌کند.'
+        ],
+        examTip: 'کم‌خونی داسی‌شکل: اتوزومال مغلوب (هتروزیگوت مقاوم به مالاریا)، جهش بدمعنی در کدون ۶ زنجیرهٔ β (GAG→GTG، والین به‌جای گلوتامیک اسید)، پلیمریزاسیون در اکسیژن پایین.',
+        sourceRef: 'جزوهٔ ۲، صفحهٔ ۵، اسلاید ۱۱–۱۲ و ویس استاد'
+      },
+      {
+        id: 23,
+        topic: 'جزوهٔ ۲ • گسترش تکرارهای سه‌نوکلئوتیدی (جهش پویا)',
+        stem: 'در جدول بیماری‌های گسترش تکرار سه‌نوکلئوتیدی، کدام جفت «بیماری — موتیف تکرار — ناحیه/مکان ژن» به درستی تطبیق داده شده است؟',
+        options: [
+          'هانتینگتون: تکرار CAG در ناحیهٔ کدکننده روی کروموزوم 4p16.3 (طبیعی ۹–۳۵، بیماری ۳۷–۱۰۰) با تجمع پلی‌گلوتامین سمی در مغز.',
+          'دیستروفی میوتونیک: تکرار CGG در ناحیهٔ 5\' ژن FMR-1 روی کروموزوم Xq27.3 (بیماری >۲۰۰).',
+          'سندروم X شکننده (site A): تکرار CTG در ناحیهٔ 3\' ژن میوتونین کیناز روی کروموزوم 19q13 (بیماری ۵۰–۴۰۰۰).',
+          'بیماری کندی (SBMA): تکرار GCC در ناحیهٔ غیرکدکنندهٔ 3\' روی کروموزوم 6p23 با آستانهٔ طبیعی ۶ تا ۲۹.'
+        ],
+        correctIndex: 0,
+        clue: 'بررسی دقیق همزمان موتیف، جایگاه کروموزومی و ناحیهٔ کدکننده/غیرکدکننده در اسلایدهای ۱۳ و ۱۴.',
+        explanation: 'بیماری هانتینگتون ناشی از گسترش تکرار CAG (کدکنندهٔ گلوتامین) در ناحیهٔ کدکنندهٔ ژن هانتینگتین روی 4p16.3 است (طبیعی ۹–۳۵ و بیماری ۳۷–۱۰۰) که با افزایش، پلی‌گلوتامین سمی در مغز تجمع می‌یابد. هرچند مکانیسم جهش پویا نامشخص است، بالای آستانه در میتوز و میوز ناپایدار منتقل شده و پدیدهٔ پیش‌افتادگی (Anticipation) ایجاد می‌کند.',
+        optionAnalyses: [
+          'درست. موتیف (CAG)، ناحیه (کدکننده)، لوکوس (4p16.3)، اعداد طبیعی/بیماری و مکانیسم سمیت پلی‌گلوتامین همگی دقیقاً مطابق اسلاید ۱۳–۱۴ و ویس استاد است.',
+          'نادرست. تکرار CGG در 5\' ژن FMR-1 روی Xq27.3 متعلق به «سندروم X شکننده (site A)» است، نه دیستروفی میوتونیک.',
+          'نادرست. تکرار CTG در 3\' ژن میوتونین کیناز روی 19q13 (بیماری ۵۰–۴۰۰۰) متعلق به «دیستروفی میوتونیک» است، نه X شکننده.',
+          'نادرست. بیماری کندی (SBMA) دارای تکرار CAG در ناحیهٔ کدکننده روی Xq21 است (طبیعی ۱۷–۲۴، بیماری ۴۰–۵۵)؛ تکرار GCC روی Xq28 مربوط به Fragile X site F و 6p23 مربوط به SCA1 است.'
+        ],
+        examTip: 'کدکننده با CAG: هانتینگتون (4p16.3)، کندی (Xq21)، SCA1 (6p23)، DRPLA (12p). غیرکدکننده: Fragile X site A (CGG در 5\'، Xq27.3، >۲۰۰) و دیستروفی میوتونیک (CTG در 3\'، 19q13).',
+        sourceRef: 'جزوهٔ ۲، صفحهٔ ۶، اسلاید ۱۳–۱۴ و ویس استاد'
+      },
+      {
+        id: 24,
+        topic: 'جزوهٔ ۲ • عوامل جهش‌زای شیمیایی و تفاوت کارسینوژن و موتاژن',
+        stem: 'کدام عبارت دربارهٔ عوامل جهش‌زا (Mutagens) و مکانیسم آسیب آن‌ها به DNA صحیح است؟',
+        options: [
+          'هر موتاژن لزوماً کارسینوژن است، اما یک کارسینوژن ممکن است اصلاً باعث جهش در DNA نشود.',
+          'آفلاتوکسین تولیدشده توسط قارچ Aspergillus با پختن و برشته‌کردن کامل از بین می‌رود و با اثر روی آدنین باعث جفت شدن اشتباه آن با تیمین می‌شود.',
+          'اسید نیترو از آنالوگ‌های باز، 5-برومواوراسیل از تغییردهنده‌های جفت باز و داروی ضدسرطان بلئومایسین از باکتری غیرقارچی بدون خاصیت جهش‌زایی است.',
+          'عوامل جهش‌زا نرخ خطا را از 10⁻⁹ به 10⁻⁵ تا 10⁻³ به ازای هر ژن افزایش می‌دهند؛ بنزپیرن، آفلاتوکسین و داروهای کربوپلاتین، دانوروبیسین و بلئومایسین جزء عوامل تغییر چارچوب (درون‌نیشن در DNA) هستند.'
+        ],
+        correctIndex: 3,
+        clue: 'تطبیق نرخ خطای کادر High-yield (10⁻⁵ تا 10⁻³) و دسته‌بندی سه‌گانهٔ عوامل جهش‌زای شیمیایی اسلاید ۱۶.',
+        explanation: 'عوامل جهش‌زا نرخ خطا را از ۱ در 10⁹ bp به 10⁻⁵ (یک در صد هزار) تا 10⁻³ (یک در هزار) به ازای هر ژن همانندسازی‌شده افزایش می‌دهند. در اسلاید ۱۶، آفلاتوکسین، بنزپیرن و داروهای ضدسرطان کربوپلاتین، دانوروبیسین و بلئومایسین (تولیدشده توسط Streptomyces) جزء جهش‌زاهای تغییر چارچوب هستند که بین رشته‌های DNA قرار می‌گیرند (Intercalate).',
+        optionAnalyses: [
+          'نادرست. طبق ویس استاد ص ۷، رابطه برعکس است: «هر کارسینوژنی موتاژن است، اما هر موتاژنی لزوماً کارسینوژن نیست.»',
+          'نادرست. آفلاتوکسین با حرارت و برشته کردن از بین نمی‌رود (توصیه به مصرف خام، با پوست مطمئن و پرهیز از میوهٔ کپک‌زده حتی پس از بریدن بخش کپک‌زده) و روی «گوانین» اختلال ایجاد کرده و به‌جای سیتوزین جفت می‌شود (سرطان کبد).',
+          'نادرست. اسید نیترو تغییردهندهٔ جفت باز و 5-برومواوراسیل آنالوگ باز است؛ همچنین داروهای شیمی‌درمانی مثل کربوپلاتین و بلئومایسین خودشان موتاژن هستند (لذا بیماران حین شیمی‌درمانی نباید باردار شوند).',
+          'درست. اعداد نرخ جهش و دسته‌بندی عوامل تغییر چارچوب دقیقاً مطابق اسلاید ۱۶ است.'
+        ],
+        examTip: 'هر کارسینوژن موتاژن است، ولی هر موتاژن کارسینوژن نیست. عوامل خطا را به 10⁻⁵ تا 10⁻³ می‌رسانند. آفلاتوکسین مقاوم به حرارت است و گوانین را مختل می‌کند.',
+        sourceRef: 'جزوهٔ ۲، صفحهٔ ۷، اسلاید ۱۵–۱۶ و ویس استاد'
+      },
+      {
+        id: 25,
+        topic: 'جزوهٔ ۲ • پرتوها، مواجهه‌های محیطی و جدول فراوانی جهش‌ها',
+        stem: 'بر اساس جدول فراوانی جهش‌ها (جدول ۲.۳) و مباحث پرتوها و مواجهه‌های محیطی، کدام عبارت صحیح است؟',
+        options: [
+          'نور فرابنفش (UV) عمدتاً با ایجاد جفت‌شدگی ناجور (Mismatch) عمل می‌کند و در جدول ۲.۳ جهش‌های پیرایش (Splicing) با ۲۴٪ دومین گروه شایع‌اند.',
+          'پرتوهای ایکس و گاما فقط شکستگی تک‌رشته‌ای ایجاد می‌کنند و دود دست دوم سیگار ریسک سرطان و بیماری قلبی را فقط ۵٪ بالا می‌برد.',
+          'شایع‌ترین نوع جهش در جدول ۲.۳ گروه Missense یا Nonsense (۵۶٪) و پس از آن ایندل‌های کوچک (۲۴٪) است؛ همچنین دایمر تیمین توسط UV و تولید آکریل‌آمید در سرخ کردن سیب‌زمینی بالای ۱۲۰ درجه رخ می‌دهد.',
+          'کادمیوم یک فلز تک‌ظرفیتی است که در برنج جایگزین آهن شده و با پخت مستقیم برنج بدون خیساندن کاملاً خنثی می‌شود.'
+        ],
+        correctIndex: 2,
+        clue: 'اعداد دقیق جدول ۲.۳ (۵۶٪ و ۲۴٪) همراه با دمای تولید آکریل‌آمید (بالای ۱۲۰ درجه) و اثر UV (دایمر تیمین) در صفحهٔ ۷ جزوهٔ دوم.',
+        explanation: 'در جدول ۲.۳ (اسلاید ۱۷)، فراوانی جهش‌ها عبارت است از: Missense/nonsense ۵۶٪، ایندل‌های کوچک ۲۴٪، Splicing ۱۰٪، حذف/درج بزرگ ۷٪، تنظیمی ۲٪ و سایر <۱٪. نور UV دایمر تیمین می‌سازد و آکریل‌آمید (مادهٔ ژل SDS-PAGE) در سرخ کردن سیب‌زمینی در دمای بالای ۱۲۰ درجه تولید می‌شود.',
+        optionAnalyses: [
+          'نادرست. UV دایمر تیمین می‌سازد و در جدول ۲.۳، ایندل‌های کوچک ۲۴٪ (رتبهٔ دوم) و پیرایش ۱۰٪ است.',
+          'نادرست. پرتوهای ایکس و گاما شکستگی دو رشته‌ای و تک‌رشته‌ای و آسیب باز ایجاد می‌کنند؛ دود دست دوم سیگار نیز ریسک بیماری‌های قلبی-عروقی و سرطان‌ها را حدود ۳۰٪ افزایش می‌دهد.',
+          'درست. تمام درصدها و نکات محیطی-فیزیکی مطابق جدول ۲.۳ و ویس استاد صفحهٔ ۷ هستند.',
+          'نادرست. کادمیوم فلزی دوظرفیتی است که جایگزین «کلسیم» در استخوان‌ها شده و به DNA حمله می‌کند و توصیه می‌شود برنج شب قبل خیسانده و آب آن پیش از پخت دور ریخته شود.'
+        ],
+        examTip: 'جدول ۲.۳: بدمعنی/بی‌معنی ۵۶٪، ایندل کوچک ۲۴٪، پیرایش ۱۰٪، حذف/درج بزرگ ۷٪، تنظیمی ۲٪. آکریل‌آمید بالای ۱۲۰ درجه؛ دود دست دوم +۳۰٪ ریسک؛ UV ← دایمر تیمین.',
+        sourceRef: 'جزوهٔ ۲، صفحهٔ ۷، اسلاید ۱۷ و ویس استاد'
+      },
+      {
+        id: 26,
+        topic: 'جزوهٔ ۲ • اثرات عملکردی جهش، غالب منفی و هاپلواینسافیشنسی',
+        stem: 'بیمار الف در حالت هتروزیگوت دارای یک آلل سالم و یک آلل معیوب است؛ محصول معیوب هیچ تداخلی با محصول آلل سالم ندارد، اما ۵۰٪ محصول طبیعی برای نیاز بدن کافی نیست. بیمار ب نیز هتروزیگوت است اما محصول معیوب او با محصول سالم تداخل کرده و کل ساختار سه‌رشته‌ای پروتئین را ناکارآمد می‌کند. بیماری هر دو فرد به‌ترتیب کدام است؟',
+        options: [
+          'بیمار الف: استئوژنز ایمپرفکتا (غالب منفی) | بیمار ب: هایپرکلسترولمی خانوادگی (کسب عملکرد).',
+          'بیمار الف: هایپرکلسترولمی خانوادگی یا پورفیری ادراری (ناکافی بودن هاپلوئیدی) | بیمار ب: استئوژنز ایمپرفکتا در ژن کلاژن (غالب منفی).',
+          'بیمار الف: بیماری هانتینگتون (کسب عملکرد) | بیمار ب: نقص آنزیمی متابولیک کلاسیک (باخت عملکرد مغلوب).',
+          'بیمار الف: سندروم واردنبرگ ۱ (باخت عملکرد آمورف) | بیمار ب: سندروم دی‌جورج (کسب عملکرد).'
+        ],
+        correctIndex: 1,
+        clue: 'تمایز «عدم تداخل با آلل سالم + ناکافی بودن ۵۰٪ محصول» (دوزاژ ژن) از «تداخل محصول معیوب با محصول طبیعی در پروتئین چندزنجیره‌ای» کلید سؤال است.',
+        explanation: 'در ناکافی بودن هاپلوئیدی (Haploinsufficiency)، جهش باخت عملکرد در حالت هتروزیگوت تداخلی با آلل سالم ندارد اما نصف سطح طبیعی محصول ژنی کافی نیست (حساس به دوزاژ ژن: هایپرکلسترولمی خانوادگی، پورفیری ادراری و سندروم دی‌جورج). در غالب منفی (Dominant negative)، محصول معیوب در هتروزیگوت با محصول طبیعی دایمر یا مولتیمرها (مثل کلاژن سه‌رشته‌ای در استئوژنز ایمپرفکتا) تداخل می‌کند.',
+        optionAnalyses: [
+          'نادرست. جای بیمار الف و ب عوض شده است و هایپرکلسترولمی خانوادگی کسب عملکرد نیست بلکه هاپلواینسافیشنسی است.',
+          'درست. مکانیسم و مثال‌های هر دو وضعیت کاملاً با جدول صفحهٔ ۸ (اسلاید ۱۹ و ۲۱) و ویس استاد مطابقت دارد.',
+          'نادرست. هانتینگتون کسب عملکرد است (افزایش یا عملکرد جدید، نه کمبود ۵۰٪ محصول) و نقص آنزیمی کلاسیک معمولاً مغلوب است زیرا برای بسیاری از آنزیم‌ها یک آلل سالم (۵۰٪) برای مسیر متابولیک کافی است (نکتهٔ امری ص ۲۱).',
+          'نادرست. واردنبرگ ۱ و شارکوت-ماری-توث ۱ مثال‌های کسب عملکرد هستند و سندروم دی‌جورج مثال هاپلواینسافیشنسی است.'
+        ],
+        examTip: 'غالب منفی: تداخل محصول معیوب با سالم در مولتیمرها (کلاژن ← استئوژنز ایمپرفکتا). هاپلواینسافیشنسی: بدون تداخل، ولی ۵۰٪ محصول کافی نیست (هایپرکلسترولمی، پورفیری، دی‌جورج).',
+        sourceRef: 'جزوهٔ ۲، صفحهٔ ۸، اسلاید ۱۸–۲۱، ویس استاد و نکتهٔ امری'
+      },
+      {
+        id: 27,
+        topic: 'جزوهٔ ۲ • همبستگی ژنوتیپ-فنوتیپ',
+        stem: 'مفهوم «همبستگی ژنوتیپ-فنوتیپ» (Genotype-phenotype correlation) در پزشکی بالینی بر چه اساسی تعریف می‌شود و کدام مثال‌ها در جزوه برای آن ذکر شده‌اند؟',
+        options: [
+          'ارتباط بین مکان دقیق یک جهش ویژه در یک ژن با علائم بالینی متمایز که در اداره و درمان بیمار مهم است؛ مانند ژن تیروزین کیناز RET (۴ سندروم متفاوت) و ژن لامین بزرگ LMNA.',
+          'تغییر شدت علائم بیماری در نسل‌های متوالی به دلیل افزایش تعداد تکرارهای سه‌نوکلئوتیدی مانند هانتینگتون و دیستروفی میوتونیک.',
+          'تظاهر بالینی یکسان در همهٔ بیماران دارای جهش در یک ژن، صرف‌نظر از اینکه جهش در پروموتر، اگزون یا اینترون رخ داده باشد.',
+          'تأثیر متقابل محیط و ژنوتیپ در بروز صفات مولتی‌فاکتوریال مانند قد و فشار خون که به آن نفوذ ناقص گفته می‌شود.'
+        ],
+        correctIndex: 0,
+        clue: 'نام دو ژن خاص «RET» و «LMNA» و عبارت «بسته به مکان جهش» سرنخ مستقیم اسلاید ۲۰ و ویس صفحهٔ ۸ هستند.',
+        explanation: 'همبستگی ژنوتیپ-فنوتیپ نشان می‌دهد که در یک ژن واحد، اینکه جهش دقیقاً در کدام بخش رخ دهد می‌تواند علائم بالینی متفاوتی ایجاد کند و این امر در مدیریت و درمان بیمار بسیار مهم است؛ مثل ژن تیروزین کیناز RET (ایجاد ۴ سندروم متفاوت) و ژن LMNA (ایجاد طیف گسترده‌ای از بیماری‌ها حدود ۴ سندروم مختلف).',
+        optionAnalyses: [
+          'درست. تعریف، اهمیت بالینی و هر دو مثال ژنی (RET و LMNA) عیناً در اسلاید ۲۰ و ویس استاد آمده است.',
+          'نادرست. این تعریف «پیش‌افتادگی (Anticipation)» در جهش‌های پویای تکرار سه‌نوکلئوتیدی است، نه همبستگی ژنوتیپ-فنوتیپ.',
+          'نادرست. برعکس، محل دقیق جهش در همان یک ژن باعث علائم بالینی و سندروم‌های متفاوت می‌شود.',
+          'نادرست. این تعریف دربارهٔ صفات چندعاملی است و ارتباطی با موضوع همبستگی ژنوتیپ-فنوتیپ در اسلاید ۲۰ ندارد.'
+        ],
+        examTip: 'همبستگی ژنوتیپ-فنوتیپ: مکان دقیق جهش در یک ژن، سندروم بالینی ویژه را تعیین می‌کند (مهم در درمان). دو مثال جزوه: RET (۴ سندروم) و LMNA.',
+        sourceRef: 'جزوهٔ ۲، صفحهٔ ۸، اسلاید ۲۰ و ویس استاد'
+      },
+      {
+        id: 28,
+        topic: 'جزوهٔ ۲ • مکانیسم‌های پنج‌گانهٔ ترمیم DNA',
+        stem: 'کدام مقایسه میان مسیرهای پنج‌گانهٔ ترمیم DNA و پیامدهای نقص آن‌ها صحیح است؟',
+        options: [
+          'در ترمیم برداشت باز (BER) بیش از ۳۰ پروتئین و در نقص حداقل ۸ ژن، بیماری اگزودرماپیگمانتوزوم رخ می‌دهد.',
+          'ترمیم جفت‌شدگی ناجور (MMR) توسط آنزیم ۶-متیل گوانین DNA متیل ترانسفراز انجام می‌شود و نقص آن کشندهٔ حتمی جنینی است.',
+          'نقص در حداقل ۸ ژن مسیر NER (برداشت دایمر تیمین با اندونوکلئاز، اگزونوکلئاز، DNA پلیمراز و لیگاز) باعث اگزودرماپیگمانتوزوم و نقص در حداقل ۶ ژن MMR باعث سرطان کولورکتال ارثی می‌شود.',
+          'سنتز عبوری از ضایعه (Translesion synthesis) دقیقاً معادل برداشتن ضایعهٔ اولیه از روی DNA است و به طور مستقیم ضایعه را حذف می‌کند.'
+        ],
+        correctIndex: 2,
+        clue: 'تفکیک دقیق NER (۸ ژن، >۳۰ پروتئین، اگزودرماپیگمانتوزوم) از BER (گلیکوزیلاز) و MMR (۶ ژن، سرطان کولورکتال ارثی).',
+        explanation: 'در جدول اسلاید ۲۲–۲۳، مسیر NER (برداشت نوکلئوتید و دایمرهای تیمین) بیش از ۳۰ پروتئین دارد و جهش در حداقل ۸ ژن آن باعث اگزودرماپیگمانتوزوم (حساسیت شدید به UV و سرطان پوست) می‌شود. همچنین نقص در حداقل ۶ ژن مسیر MMR باعث سرطان کولورکتال ارثی می‌گردد.',
+        optionAnalyses: [
+          'نادرست. بیش از ۳۰ پروتئین و نقص ۸ ژن ← اگزودرماپیگمانتوزوم مربوط به «NER (برداشت نوکلئوتید)» است، نه BER (برداشت باز غیرمعمول توسط آنزیم‌های DNA گلیکوزیلاز).',
+          'نادرست. ۶-متیل گوانین DNA متیل ترانسفراز مربوط به «ترمیم مستقیم» است، و نقص در ۶ ژن MMR باعث سرطان کولورکتال ارثی می‌شود؛ شکستگی دو رشته‌ای ترمیم‌نشده (مسیر پس از همانندسازی با ژن‌های BRCA1/2, BLM, NBS) کشنده است.',
+          'درست. تمام اعداد، آنزیم‌ها و بیماری‌های مرتبط با NER و MMR کاملاً مطابق جدول صفحهٔ ۹ است.',
+          'نادرست. طبق نکتهٔ تکمیلی امری (ص ۹)، عبور از ضایعه در سنتز عبوری با برداشتن ضایعه فرق دارد و ادامهٔ ساخت DNA به تنهایی نشان نمی‌دهد که ضایعهٔ اولیه برداشته شده است.'
+        ],
+        examTip: 'NER (>۳۰ پروتئین، نقص ۸ ژن ← اگزودرماپیگمانتوزوم) vs BER (گلیکوزیلاز)؛ MMR (نقص ۶ ژن ← سرطان کولورکتال ارثی)؛ پس از همانندسازی (BRCA1/2, BLM, NBS)؛ مستقیم (۶-متیل گوانین متیل ترانسفراز).',
+        sourceRef: 'جزوهٔ ۲، صفحهٔ ۹، اسلاید ۲۲–۲۳ و نکتهٔ امری'
+      },
+      {
+        id: 29,
+        topic: 'جزوهٔ ۲ • راندمان ترمیم، توقف چرخه سلولی، ATM و آپوپتوز',
+        stem: 'هنگام بروز آسیب وسیع DNA در حین همانندسازی، کدام ترتیب وقایع و تغییر راندمان با افزایش سن صحیح است؟',
+        options: [
+          'چرخهٔ سلولی در فاز M متوقف می‌شود، ژن p53 آسیب را حس کرده و جهش در آن باعث آتاکسی تلانژکتازی می‌گردد.',
+          'راندمان ترمیم با افزایش سن ثابت می‌ماند (حدود ۹۰٪) و فقط در ۸۰ سالگی به ۶۰٪ افت می‌کند.',
+          'در آسیب قابل ترمیم سلول بلافاصله وارد آپوپتوز می‌شود و ATM تنها پس از پایان تقسیم میتوز فعال می‌گردد.',
+          'راندمان ترمیم از حدود ۹۰٪ در کودک ۴ ساله به حدود ۶۰٪ در ۲۰–۳۰ سالگی و ۳۰٪ در ۸۰ سالگی کاهش می‌یابد؛ چرخه در G2 متوقف شده، پروتئین ATM آسیب را تشخیص داده (جهش آن ← آتاکسی تلانژکتازی) و p53 در صورت ترمیم‌ناپذیری آپوپتوز را القا می‌کند.'
+        ],
+        correctIndex: 3,
+        clue: 'اعداد سنی راندمان ترمیم (۹۰٪ ← ۶۰٪ ← ۳۰٪)، فاز توقف (G2)، نقش ATM (حسگر) و نقش p53 (القای آپوپتوز) همگی در صفحهٔ ۹ جمع‌بندی شده‌اند.',
+        explanation: 'طبق ویس استاد و اسلاید ۲۴ (صفحهٔ ۹)، راندمان ترمیم با سن کم می‌شود (۴ سال ۹۰٪، ۲۰–۳۰ سال ۶۰٪، ۸۰ سال ۳۰٪). هنگام آسیب، چرخه در فاز G2 متوقف می‌شود تا فرصت اصلاح فراهم شود. پروتئین ATM آسیب حین همانندسازی را تشخیص می‌دهد (جهش در آن ← آتاکسی تلانژکتازی) و در صورت ناتوانی در ترمیم، p53 فعال شده و آپوپتوز را القا می‌کند.',
+        optionAnalyses: [
+          'نادرست. توقف در فاز G2 (نه M) رخ می‌دهد؛ حسگر آسیب ATM است (نه p53) و جهش در ژن ATM باعث آتاکسی تلانژکتازی می‌شود.',
+          'نادرست. در کودک ۴ ساله ۹۰٪، در ۲۰–۳۰ سالگی حدود ۶۰٪ و در ۸۰ سالگی حدود ۳۰٪ است.',
+          'نادرست. آپوپتوز تنها در آسیب غیرقابل ترمیم انتخاب می‌شود و ATM در حین همانندسازی آسیب را تشخیص می‌دهد.',
+          'درست. تمام اعداد سنی، فاز چرخه و نقش ATM و p53 دقیقاً مطابق جزوه است.'
+        ],
+        examTip: 'راندمان ترمیم: ۴ سال ۹۰٪ ← ۲۰–۳۰ سال ۶۰٪ ← ۸۰ سال ۳۰٪. توقف در G2؛ ATM = حسگر آسیب حین همانندسازی (جهش ← آتاکسی تلانژکتازی)؛ p53 = فعال‌کنندهٔ آپوپتوز.',
+        sourceRef: 'جزوهٔ ۲، صفحهٔ ۹، اسلاید ۲۴ و ویس استاد'
+      },
+      {
+        id: 30,
+        topic: 'ترکیبی جامع (جزوهٔ ۱ و ۲) • مقایسهٔ مکانیسم‌ها و اعداد کلیدی',
+        stem: 'کدام گزینه یک مقایسهٔ کاملاً صحیح میان مفاهیم دو جزوهٔ مبانی مولکولی وراثت و جهش/ترمیم است؟',
+        options: [
+          'پروتئین‌های موجود در هر دو فرآیند رونویسی (RNA پلیمراز II) و ترمیم DNA خود محصول ژن‌ها هستند؛ به‌گونه‌ای که ژن‌های سیستم ترمیم هم ممکن است دچار جهش شوند، و هر دو فرایند همانندسازی و رونویسی سنتز را در جهت 5\' به 3\' انجام می‌دهند.',
+          'کدون UGA در میتوکندری انسان به معنی پایان ترجمه است، در حالی که جهش Nonsense در ژن هسته‌ای باعث تغییر آن به آمینواسید تریپتوفان می‌شود.',
+          'جهش در ژن‌های BRCA1/2 مربوط به مسیر BER بوده و جهش در پروموتر نوعی تغییر کیفی در توالی آمینواسیدی پروتئین ایجاد می‌کند.',
+          'در هر دو فرآیند همانندسازی و پیرایش mRNA، از آنزیم DNA لیگاز برای اتصال اگزون‌ها و قطعات اوکازاکی استفاده می‌شود.'
+        ],
+        correctIndex: 0,
+        clue: 'این سؤال ترکیبی، ارتباط متقابل «پروتئینی بودن سیستم ترمیم (جزوهٔ ۲ ص ۹)» و «جهت یکسان سنتز 5\' به 3\' در همانندسازی و رونویسی (جزوهٔ ۱ ص ۹–۱۱)» را می‌سنجد.',
+        explanation: 'همهٔ آنزیم‌های رونویسی (RNA پلیمراز II) و سیستم‌های ترمیم DNA خود از پروتئین ساخته شده‌اند (محصول ژن‌ها هستند) و به همین دلیل ژن‌های خود سیستم ترمیم نیز ممکن است دچار جهش شوند و با پیری کارایی‌شان افت کند. همچنین جهت سنتز رشتهٔ جدید در هر دو فرآیند همانندسازی (DNA) و رونویسی (RNA) همیشه 5\' به 3\' است.',
+        optionAnalyses: [
+          'درست. هر دو گزارهٔ ترکیبی به درستی از مطالب جزوهٔ ۱ (ص ۹ و ۱۱) و جزوهٔ ۲ (ص ۹) استنتاج شده‌اند.',
+          'نادرست. برعکس است: UGA در کد استاندارد (هسته‌ای) پایان است (و ایجادش در میانهٔ ژن جهش Nonsense محسوب می‌شود)، اما در میتوکندری انسان کدکنندهٔ تریپتوفان است.',
+          'نادرست. ژن‌های BRCA1/2 مربوط به ترمیم «پس از همانندسازی» (شکستگی دورشته‌ای) هستند نه BER؛ و جهش در پروموتر بر «مقدار» بیان ژن اثر می‌گذارد نه نوع آمینواسید.',
+          'نادرست. DNA لیگاز فقط قطعات اوکازاکی در همانندسازی (و برش NER) را متصل می‌کند؛ اتصال اگزون‌ها در پیرایش mRNA توسط کمپلکس snRNA و پروتئین‌های مربوطه انجام می‌شود.'
+        ],
+        examTip: 'سنتز در همانندسازی و رونویسی همیشه 5\'→3\' است؛ خود آنزیم‌های سیستم ترمیم نیز محصول ژن‌ها هستند و می‌توانند جهش پیدا کنند.',
+        sourceRef: 'جزوهٔ ۱ (ص ۹، ۱۱، ۱۳) و جزوهٔ ۲ (ص ۵، ۹)'
+      }
+    ];
+
+    const COVERAGE_ITEMS = [
+      { topic: 'تعریف وراثت و ژنتیک، مندل، واتسون و کریک، ۰.۱٪ تفاوت، اثر انگشت و سیب', source: 'جزوهٔ ۱، ص ۱–۲ (اسلاید ۱–۲)', direct: [1], optionRef: [] },
+      { topic: 'ساختار نوکلئوزید/نوکلئوتید، قند دئوکسی‌ریبوز، ابعاد B-DNA و شیارها', source: 'جزوهٔ ۱، ص ۳ (اسلاید ۳–۴)', direct: [2], optionRef: [] },
+      { topic: 'علل ناپایداری RNA، انواع RNA و کاربرد بیومارکری در آلزایمر/پارکینسون', source: 'جزوهٔ ۱، ص ۳–۴ (اسلاید ۵)', direct: [3], optionRef: [13] },
+      { topic: 'اکتامر هیستونی (۱۴۷ bp)، اتصال H1 (سلنوئید ۳۰ nm) و داربست غیرهیستونی', source: 'جزوهٔ ۱، ص ۴–۵ (اسلاید ۷–۹)', direct: [4], optionRef: [] },
+      { topic: 'مراحل تراکم تا 1,400 nm (۷۰۰ برابر)، یوکروماتین در برابر هتروکروماتین', source: 'جزوهٔ ۱، ص ۵ (اسلاید ۸–۹)', direct: [5], optionRef: [] },
+      { topic: 'سازمان ژنوم هسته‌ای، کروموزوم‌های غنی/کم‌ژن، ساب‌تلومر، اگزون/اینترون', source: 'جزوهٔ ۱، ص ۶–۷ (اسلاید ۱۹)', direct: [6], optionRef: [13] },
+      { topic: 'ژنوم میتوکندریایی (mtDNA: 16.6 kb، ۳۷ ژن، وراثت مادری، LHON/NARP)', source: 'جزوهٔ ۱، ص ۶ (اسلاید ۱۱)', direct: [7], optionRef: [14] },
+      { topic: 'توالی‌های تکراری (ماهواره، VNTR، STR، SINEs/AluI، LINEs/L1)', source: 'جزوهٔ ۱، ص ۶–۷ (اسلاید ۲۰–۲۱) و جزوهٔ ۲، ص ۱۰', direct: [8], optionRef: [20] },
+      { topic: 'تلومر (TTAGGG)، سلول بنیادی/سرطانی، خوشه‌های آلفا و بتاگلوبین', source: 'جزوهٔ ۱، ص ۷ (اسلاید ۲۰) و جزوهٔ ۲، ص ۱۰', direct: [9], optionRef: [6] },
+      { topic: 'اصطلاحات پایه و تفاوت هم‌بارزی (AB) با نیمه‌بارزی (RW)', source: 'جزوهٔ ۱، ص ۸–۹ (اسلاید ۱۵–۱۷)', direct: [10], optionRef: [] },
+      { topic: 'همانندسازی (فاز S، نیمه‌حفاظتی، ۲۰–۸۰ مبدأ، 5\'→3\'، پیروفسفات، اوکازاکی/لیگاز)', source: 'جزوهٔ ۱، ص ۹–۱۰ (اسلاید ۲۲–۲۷)', direct: [11], optionRef: [30] },
+      { topic: 'دگمای مرکزی، رونویسی معکوس (RT)، RNA پلیمراز II، کلاهک 5\' و دم پلی A', source: 'جزوهٔ ۱، ص ۱۰–۱۱ (اسلاید ۲۸–۳۲)', direct: [12], optionRef: [30] },
+      { topic: 'پیرایش mRNA (snRNA، مرزهای GT/GU و AG)، نقش اینترون و پیرایش جایگزین', source: 'جزوهٔ ۱، ص ۱۱–۱۲ (اسلاید ۳۰–۳۴)', direct: [13], optionRef: [30] },
+      { topic: 'ترجمه، ریبوزوم (A, P, E)، tRNA (CCA)، کد آغاز/پایان و استثنای UGA میتوکندری', source: 'جزوهٔ ۱، ص ۱۳ (اسلاید ۳۶–۳۸)', direct: [14], optionRef: [30] },
+      { topic: 'تغییرات پس از ترجمه (فولدینگ، پروتئولیز، دی‌سولفید، یوبیکوئیتین، استیلاسیون)', source: 'جزوهٔ ۱، ص ۱۴ (اسلاید ۴۰–۴۱)', direct: [15], optionRef: [] },
+      { topic: 'تنظیم بیان ژن، TATA/CAAT box، حلقه‌زنی Enhancer و اثر سیس/ترانس', source: 'جزوهٔ ۱، ص ۱۵–۱۶ (اسلاید ۴۲–۴۴)', direct: [16], optionRef: [] },
+      { topic: 'ژن‌های کاذب (Duplicated در برابر Processed، نبود اینترون و پروموتر)', source: 'جزوهٔ ۱، ص ۱۶ (اسلاید ۴۵)', direct: [17], optionRef: [] },
+      { topic: 'تعریف/پیامد جهش، محاسبهٔ ۶۰ میلیارد خطا در ۲ ساعت و جهش ویتامین C', source: 'جزوهٔ ۲، ص ۲ (اسلاید ۲–۳)', direct: [18], optionRef: [] },
+      { topic: 'سوماتیک در برابر ژرم‌لاین، سرطان ارثی، ترانزیشن/ترانسورژن و کراسینگ اوور نابرابر', source: 'جزوهٔ ۲، ص ۳ (اسلاید ۴–۶)', direct: [19], optionRef: [] },
+      { topic: 'پلیمورفیسم (>۱٪)، مارکرهای RFLP, VNTR, STR (۱۷–۱۸ ناحیه) و SNP', source: 'جزوهٔ ۲، ص ۴ (اسلاید ۷)', direct: [20], optionRef: [8] },
+      { topic: 'اثرات ساختمانی جهش (خاموش، بدمعنی، بی‌معنی، Frameshift، Run-on، پیرایش، پروموتر)', source: 'جزوهٔ ۲، ص ۵ (اسلاید ۸–۱۰)', direct: [21], optionRef: [30] },
+      { topic: 'کم‌خونی داسی‌شکل (GAG→GTG، کدون ۶ بتا، اکسیژن پایین، مالاریا)', source: 'جزوهٔ ۲، ص ۵ (اسلاید ۱۱–۱۲)', direct: [22], optionRef: [4] },
+      { topic: 'گسترش تکرار سه‌نوکلئوتیدی (جهش پویا، پیش‌افتادگی، جدول اسلاید ۱۴)', source: 'جزوهٔ ۲، ص ۶ (اسلاید ۱۳–۱۴)', direct: [23], optionRef: [27] },
+      { topic: 'عوامل جهش‌زا، نرخ 10⁻⁵ تا 10⁻³، آفلاتوکسین، داروهای ضدسرطان، کارسینوژن/موتاژن', source: 'جزوهٔ ۲، ص ۷ (اسلاید ۱۵–۱۶)', direct: [24], optionRef: [] },
+      { topic: 'پرتوها (UV/X/گاما)، آکریل‌آمید، کادمیوم، دود دست دوم و جدول ۲.۳ فراوانی جهش', source: 'جزوهٔ ۲، ص ۷ (اسلاید ۱۷)', direct: [25], optionRef: [] },
+      { topic: 'باخت/کسب عملکرد، غالب منفی (کلاژن/OI) و هاپلواینسافیشنسی (LDL، پورفیری، دی‌جورج)', source: 'جزوهٔ ۲، ص ۸ (اسلاید ۱۸–۲۱)', direct: [26], optionRef: [] },
+      { topic: 'همبستگی ژنوتیپ-فنوتیپ (ژن‌های RET و LMNA)', source: 'جزوهٔ ۲، ص ۸ (اسلاید ۲۰)', direct: [27], optionRef: [] },
+      { topic: 'مکانیسم‌های ۵گانه ترمیم DNA (مستقیم، NER، BER، MMR، پس از همانندسازی، مستعد خطا) و عبور از ضایعه', source: 'جزوهٔ ۲، ص ۹ (اسلاید ۲۲–۲۳)', direct: [28], optionRef: [30] },
+      { topic: 'افت راندمان ترمیم با سن (۹۰←۶۰←۳۰٪)، توقف G2، ATM (آتاکسی تلانژکتازی) و p53/آپوپتوز', source: 'جزوهٔ ۲، ص ۹ (اسلاید ۲۴)', direct: [29], optionRef: [30] }
+    ];
+
+    const state = {
+      currentIndex: 0,
+      view: 'quiz', // 'quiz' | 'results' | 'reviewWrong' | 'reviewAll'
+      pendingSelection: Array(QUESTIONS.length).fill(null),
+      submittedAnswer: Array(QUESTIONS.length).fill(null),
+      revealedKey: Array(QUESTIONS.length).fill(false)
+    };
+
+    try {
+      const saved = localStorage.getItem('genetics_quiz_state_v1');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed.submittedAnswer) && parsed.submittedAnswer.length === QUESTIONS.length) {
+          state.currentIndex = parsed.currentIndex || 0;
+          state.pendingSelection = parsed.pendingSelection || Array(QUESTIONS.length).fill(null);
+          state.submittedAnswer = parsed.submittedAnswer;
+          state.revealedKey = parsed.revealedKey || Array(QUESTIONS.length).fill(false);
+        }
+      }
+    } catch (e) {}
+
+    function persistState() {
+      try {
+        localStorage.setItem('genetics_quiz_state_v1', JSON.stringify({
+          currentIndex: state.currentIndex,
+          pendingSelection: state.pendingSelection,
+          submittedAnswer: state.submittedAnswer,
+          revealedKey: state.revealedKey
+        }));
+      } catch (e) {}
+    }
+
+    function openModal(title, body, confirmText, onConfirm) {
+      const backdrop = document.getElementById('modalBackdrop');
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = body;
+      const confirmBtn = document.getElementById('modalConfirm');
+      confirmBtn.textContent = confirmText;
+      backdrop.classList.remove('hidden');
+
+      const close = () => backdrop.classList.add('hidden');
+      document.getElementById('modalCancel').onclick = close;
+      confirmBtn.onclick = () => {
+        close();
+        onConfirm();
+      };
+    }
+
+    function updateProgress() {
+      const total = QUESTIONS.length;
+      const submittedCount = state.submittedAnswer.filter((v) => v !== null).length;
+      const remainingCount = total - submittedCount;
+
+      document.getElementById('progressCountText').textContent =
+        `سؤال ${toPersianDigits(state.currentIndex + 1)} از ${toPersianDigits(total)}`;
+      document.getElementById('submittedCountText').textContent =
+        `ثبت‌شده: ${toPersianDigits(submittedCount)} از ${toPersianDigits(total)}`;
+      document.getElementById('remainingCountText').textContent =
+        `باقی‌مانده: ${toPersianDigits(remainingCount)}`;
+
+      const pct = ((state.currentIndex + 1) / total) * 100;
+      document.getElementById('progressBarFill').style.width = `${pct.toFixed(2)}%`;
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById('navGrid');
+      grid.innerHTML = '';
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'nav-pill';
+        btn.textContent = toPersianDigits(idx + 1);
+        btn.setAttribute('aria-label', `رفتن به سؤال ${toPersianDigits(idx + 1)}`);
+
+        const sub = state.submittedAnswer[idx];
+        const rev = state.revealedKey[idx];
+        if (idx === state.currentIndex && state.view === 'quiz') {
+          btn.classList.add('is-current');
+        } else if (sub !== null && rev) {
+          btn.classList.add(sub === q.correctIndex ? 'is-revealed-correct' : 'is-revealed-wrong');
+        } else if (sub !== null) {
+          btn.classList.add('is-submitted');
+        }
+
+        btn.addEventListener('click', () => {
+          state.currentIndex = idx;
+          state.view = 'quiz';
+          persistState();
+          render();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function buildAnswerKeyHtml(q, userChoice) {
+      const isCorrect = userChoice === q.correctIndex;
+      const userLabel = userChoice !== null ? `${LABELS[userChoice]}) ${formatMixed(q.options[userChoice])}` : 'پاسخ ثبت نشده';
+      const correctLabel = `${LABELS[q.correctIndex]}) ${formatMixed(q.options[q.correctIndex])}`;
+
+      let verdictHtml = '';
+      if (userChoice !== null) {
+        verdictHtml = `
+          <div class="ak-verdict ${isCorrect ? 'is-correct' : 'is-wrong'}">
+            <div class="ak-verdict-title">
+              ${isCorrect ? 'وضعیت: پاسخ شما صحیح است' : 'وضعیت: پاسخ شما نادرست است'}
+            </div>
+            <div class="ak-compare-row"><strong>پاسخ من:</strong> ${userLabel}</div>
+            <div class="ak-compare-row"><strong>پاسخ صحیح:</strong> ${correctLabel}</div>
+          </div>
+        `;
+      } else {
+        verdictHtml = `
+          <div class="ak-verdict is-wrong">
+            <div class="ak-verdict-title">وضعیت: بی‌پاسخ</div>
+            <div class="ak-compare-row"><strong>پاسخ صحیح:</strong> ${correctLabel}</div>
+          </div>
+        `;
+      }
+
+      const optionsAnalysisHtml = q.options.map((optText, i) => {
+        const right = i === q.correctIndex;
+        return `
+          <div class="ak-option-card ${right ? 'is-right' : 'is-wrong'}">
+            <div class="ak-option-head">
+              <span class="${right ? 'tag-right' : 'tag-wrong'}">${right ? 'گزینهٔ صحیح' : 'گزینهٔ نادرست'}</span>
+              <span>گزینهٔ ${LABELS[i]}: ${formatMixed(optText)}</span>
+            </div>
+            <div>${formatMixed(q.optionAnalyses[i])}</div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="answer-key-box">
+          ${verdictHtml}
+          <div class="ak-block">
+            <div class="ak-block-title">دلیل پاسخ صحیح و سرنخ صورت سؤال</div>
+            <p>${formatMixed(q.explanation)}</p>
+            <div class="ak-clue"><strong>سرنخ کلیدی در صورت سؤال:</strong> ${formatMixed(q.clue)}</div>
+          </div>
+          <div class="ak-block">
+            <div class="ak-block-title">تحلیل جداگانهٔ هر چهار گزینه</div>
+            <div class="ak-options-grid">${optionsAnalysisHtml}</div>
+          </div>
+          <div class="exam-tip-box">
+            <div class="exam-tip-title">نکتهٔ امتحانی این سؤال</div>
+            <div>${formatMixed(q.examTip)}</div>
+            <div class="exam-tip-source">منبع دقیق: ${toPersianDigits(q.sourceRef)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuestionCard() {
+      const idx = state.currentIndex;
+      const q = QUESTIONS[idx];
+      const card = document.getElementById('questionCard');
+      const submitted = state.submittedAnswer[idx];
+      const pending = state.pendingSelection[idx];
+      const isSubmitted = submitted !== null;
+      const isRevealed = state.revealedKey[idx];
+
+      const optionsHtml = q.options.map((opt, i) => {
+        let cls = 'option-btn';
+        let tagHtml = '';
+
+        if (isSubmitted && isRevealed) {
+          if (i === q.correctIndex) {
+            cls += ' is-revealed-correct';
+            tagHtml = `<span class="option-status-tag" style="background:#15803d;color:#fff;">پاسخ صحیح</span>`;
+          } else if (i === submitted) {
+            cls += ' is-revealed-wrong';
+            tagHtml = `<span class="option-status-tag" style="background:#b91c1c;color:#fff;">انتخاب شما (نادرست)</span>`;
+          }
+        } else if (isSubmitted && !isRevealed) {
+          if (i === submitted) {
+            cls += ' is-locked-selected';
+            tagHtml = `<span class="option-status-tag" style="background:#4f46e5;color:#fff;">ثبت‌شده</span>`;
+          }
+        } else if (pending === i) {
+          cls += ' is-selected';
+        }
+
+        return `
+          <button type="button" class="${cls}" data-opt-index="${i}" ${isSubmitted ? 'disabled' : ''}>
+            <span class="option-label">${LABELS[i]}</span>
+            <span class="option-text">${formatMixed(opt)}</span>
+            ${tagHtml}
+          </button>
+        `;
+      }).join('');
+
+      const noticeHtml = isSubmitted && !isRevealed
+        ? `<div class="submitted-notice">پاسخ شما برای این سؤال ثبت شد (گزینهٔ ${LABELS[submitted]}). تا زمانی که دکمهٔ «پاسخ‌نامهٔ همین سؤال» را نزنید، پاسخ صحیح نمایش داده نمی‌شود و می‌توانید به سؤال بعد بروید.</div>`
+        : '';
+
+      const answerKeyHtml = isRevealed ? buildAnswerKeyHtml(q, submitted) : '';
+
+      card.innerHTML = `
+        <div class="question-badges">
+          <span class="badge badge-num">سؤال ${toPersianDigits(idx + 1)} از ${toPersianDigits(QUESTIONS.length)}</span>
+          <span class="badge badge-topic">${formatMixed(q.topic)}</span>
+        </div>
+        <div class="question-stem">${formatMixed(q.stem)}</div>
+        <div class="options-list" id="optionsList">${optionsHtml}</div>
+        ${noticeHtml}
+        <div class="controls-bar">
+          <div class="controls-group">
+            <button type="button" id="btnPrev" class="btn btn-outline" ${idx === 0 ? 'disabled' : ''}>سؤال قبلی</button>
+            <button type="button" id="btnSubmit" class="btn btn-primary" ${(isSubmitted || pending === null) ? 'disabled' : ''}>ثبت پاسخ</button>
+            <button type="button" id="btnRevealKey" class="btn btn-secondary" ${!isSubmitted ? 'disabled' : ''}>
+              ${isRevealed ? 'بستن پاسخ‌نامه' : 'پاسخ‌نامهٔ همین سؤال'}
+            </button>
+          </div>
+          <div class="controls-group">
+            ${idx < QUESTIONS.length - 1
+              ? `<button type="button" id="btnNext" class="btn btn-outline">سؤال بعدی</button>`
+              : `<button type="button" id="btnFinishLast" class="btn btn-primary">پایان آزمون و مشاهده کارنامه</button>`
+            }
+          </div>
+        </div>
+        ${answerKeyHtml}
+      `;
+
+      // Attach listeners
+      card.querySelectorAll('.option-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (state.submittedAnswer[idx] !== null) return;
+          state.pendingSelection[idx] = Number(btn.getAttribute('data-opt-index'));
+          persistState();
+          renderQuestionCard();
+        });
+      });
+
+      const btnPrev = document.getElementById('btnPrev');
+      if (btnPrev) {
+        btnPrev.addEventListener('click', () => {
+          if (state.currentIndex > 0) {
+            state.currentIndex -= 1;
+            persistState();
+            render();
+          }
+        });
+      }
+
+      const btnSubmit = document.getElementById('btnSubmit');
+      if (btnSubmit) {
+        btnSubmit.addEventListener('click', () => {
+          if (state.pendingSelection[idx] === null || state.submittedAnswer[idx] !== null) return;
+          state.submittedAnswer[idx] = state.pendingSelection[idx];
+          persistState();
+          render();
+        });
+      }
+
+      const btnRevealKey = document.getElementById('btnRevealKey');
+      if (btnRevealKey) {
+        btnRevealKey.addEventListener('click', () => {
+          if (state.submittedAnswer[idx] === null) return;
+          state.revealedKey[idx] = !state.revealedKey[idx];
+          persistState();
+          render();
+        });
+      }
+
+      const btnNext = document.getElementById('btnNext');
+      if (btnNext) {
+        btnNext.addEventListener('click', () => {
+          if (state.currentIndex < QUESTIONS.length - 1) {
+            state.currentIndex += 1;
+            persistState();
+            render();
+          }
+        });
+      }
+
+      const btnFinishLast = document.getElementById('btnFinishLast');
+      if (btnFinishLast) {
+        btnFinishLast.addEventListener('click', handleFinishRequest);
+      }
+    }
+
+    function computeStats() {
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+      const wrongIndices = [];
+
+      QUESTIONS.forEach((q, idx) => {
+        const sub = state.submittedAnswer[idx];
+        if (sub === null) {
+          unanswered += 1;
+        } else if (sub === q.correctIndex) {
+          correct += 1;
+        } else {
+          wrong += 1;
+          wrongIndices.push(idx);
+        }
+      });
+
+      const percent = Math.round((correct / QUESTIONS.length) * 100);
+      return { correct, wrong, unanswered, percent, wrongIndices };
+    }
+
+    function renderResults() {
+      const container = document.getElementById('resultsView');
+      const { correct, wrong, unanswered, percent, wrongIndices } = computeStats();
+      const radius = 54;
+      const circumference = 2 * Math.PI * radius;
+      const offset = circumference - (percent / 100) * circumference;
+
+      const coverageRows = COVERAGE_ITEMS.map((item) => {
+        const directLinks = item.direct.map((qNum) =>
+          `<button type="button" class="q-link-chip" data-jump-q="${qNum - 1}">سؤال ${toPersianDigits(qNum)}</button>`
+        ).join('');
+        const optLinks = item.optionRef.length
+          ? item.optionRef.map((qNum) =>
+              `<button type="button" class="q-link-chip" data-jump-q="${qNum - 1}">تحلیل سؤال ${toPersianDigits(qNum)}</button>`
+            ).join('')
+          : '<span style="color:#64748b;">—</span>';
+
+        return `
+          <tr>
+            <td><strong>${formatMixed(item.topic)}</strong></td>
+            <td>${toPersianDigits(item.source)}</td>
+            <td>${directLinks}</td>
+            <td>${optLinks}</td>
+            <td><span class="cov-badge-ok">پوشش کامل</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      let reviewSectionHtml = '';
+      if (state.view === 'reviewWrong') {
+        if (wrongIndices.length === 0) {
+          reviewSectionHtml = `
+            <div class="review-header-bar" style="background:#f0fdf4;border-color:#86efac;color:#14532d;">
+              <span>شما هیچ پاسخ غلطی ندارید!</span>
+              <button type="button" class="btn btn-outline" id="btnCloseReviewList">بازگشت به کارنامه</button>
+            </div>
+          `;
+        } else {
+          const wrongCards = wrongIndices.map((idx) => {
+            const q = QUESTIONS[idx];
+            return `
+              <article class="question-card review-item">
+                <div class="question-badges">
+                  <span class="badge badge-num">سؤال ${toPersianDigits(idx + 1)} از ${toPersianDigits(QUESTIONS.length)}</span>
+                  <span class="badge badge-topic">${formatMixed(q.topic)}</span>
+                </div>
+                <div class="question-stem">${formatMixed(q.stem)}</div>
+                ${buildAnswerKeyHtml(q, state.submittedAnswer[idx])}
+              </article>
+            `;
+          }).join('');
+          reviewSectionHtml = `
+            <div class="review-header-bar">
+              <strong>مرور سؤال‌های غلط (${toPersianDigits(wrongIndices.length)} سؤال) همراه با پاسخ‌نامهٔ کامل</strong>
+              <button type="button" class="btn btn-outline" id="btnCloseReviewList">بستن نمای مرور</button>
+            </div>
+            ${wrongCards}
+          `;
+        }
+      } else if (state.view === 'reviewAll') {
+        const allCards = QUESTIONS.map((q, idx) => `
+          <article class="question-card review-item">
+            <div class="question-badges">
+              <span class="badge badge-num">سؤال ${toPersianDigits(idx + 1)} از ${toPersianDigits(QUESTIONS.length)}</span>
+              <span class="badge badge-topic">${formatMixed(q.topic)}</span>
+            </div>
+            <div class="question-stem">${formatMixed(q.stem)}</div>
+            ${buildAnswerKeyHtml(q, state.submittedAnswer[idx])}
+          </article>
+        `).join('');
+        reviewSectionHtml = `
+          <div class="review-header-bar" style="background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a;">
+            <strong>مرور کامل همهٔ ۳۰ سؤال همراه با پاسخ‌نامه</strong>
+            <button type="button" class="btn btn-outline" id="btnCloseReviewList">بستن نمای مرور</button>
+          </div>
+          ${allCards}
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="results-card">
+          <h2 style="font-size:1.2rem;font-weight:800;margin-bottom:16px;">کارنامهٔ پایانی آزمون</h2>
+          <div class="results-hero">
+            <div class="score-ring-wrap">
+              <svg width="132" height="132" viewBox="0 0 132 132">
+                <circle cx="66" cy="66" r="${radius}" fill="none" stroke="#e2e8f0" stroke-width="12" />
+                <circle cx="66" cy="66" r="${radius}" fill="none" stroke="#1d4ed8" stroke-width="12"
+                  stroke-linecap="round"
+                  stroke-dasharray="${circumference}"
+                  stroke-dashoffset="${offset}"
+                  transform="rotate(-90 66 66)" />
+              </svg>
+              <div class="score-ring-text">
+                <span class="score-percent">${toPersianDigits(percent)}٪</span>
+                <span class="score-label">نمرهٔ کل</span>
+              </div>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-box stat-correct">
+                <div class="stat-num">${toPersianDigits(correct)}</div>
+                <div class="stat-name">پاسخ درست</div>
+              </div>
+              <div class="stat-box stat-wrong">
+                <div class="stat-num">${toPersianDigits(wrong)}</div>
+                <div class="stat-name">پاسخ غلط</div>
+              </div>
+              <div class="stat-box stat-unanswered">
+                <div class="stat-num">${toPersianDigits(unanswered)}</div>
+                <div class="stat-name">بی‌پاسخ</div>
+              </div>
+            </div>
+          </div>
+          <div class="results-actions">
+            <button type="button" id="btnBackToQuiz" class="btn btn-outline">بازگشت به محیط آزمون</button>
+            <button type="button" id="btnReviewWrong" class="btn btn-danger-outline" ${wrongIndices.length === 0 ? 'disabled' : ''}>
+              مرور سؤال‌های غلط با پاسخ‌نامه (${toPersianDigits(wrongIndices.length)})
+            </button>
+            <button type="button" id="btnReviewAll" class="btn btn-secondary">مرور همهٔ ۳۰ سؤال</button>
+          </div>
+        </div>
+
+        ${reviewSectionHtml}
+
+        <div class="coverage-card">
+          <h3 class="coverage-title">جدول پوشش مطالب دو جزوه (مبانی مولکولی وراثت + جهش و ترمیم DNA)</h3>
+          <p class="coverage-desc">
+            تمام ۲۹ سرفصل و نکتهٔ کلیدی استخراج‌شده از متن، جدول‌ها، شکل‌ها، ویس استاد و کادرهای تکمیلی امری در ۳۰ سؤال و تحلیل گزینه‌ها پوشش داده شده‌اند (نکات باقی‌مانده: ۰ مورد). با کلیک روی هر شماره می‌توانید مستقیماً به همان سؤال بروید.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>مبحث و نکات کلیدی</th>
+                  <th>نشانی در جزوه</th>
+                  <th>سؤال مستقیم</th>
+                  <th>تحلیل تکمیلی گزینه‌ها</th>
+                  <th>وضعیت</th>
+                </tr>
+              </thead>
+              <tbody>${coverageRows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('btnBackToQuiz').addEventListener('click', () => {
+        state.view = 'quiz';
+        render();
+      });
+      document.getElementById('btnReviewWrong').addEventListener('click', () => {
+        state.view = 'reviewWrong';
+        render();
+      });
+      document.getElementById('btnReviewAll').addEventListener('click', () => {
+        state.view = 'reviewAll';
+        render();
+      });
+
+      const closeRev = document.getElementById('btnCloseReviewList');
+      if (closeRev) {
+        closeRev.addEventListener('click', () => {
+          state.view = 'results';
+          render();
+        });
+      }
+
+      container.querySelectorAll('[data-jump-q]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.currentIndex = Number(btn.getAttribute('data-jump-q'));
+          state.view = 'quiz';
+          persistState();
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function handleFinishRequest() {
+      const unanswered = state.submittedAnswer.filter((v) => v === null).length;
+      if (unanswered > 0) {
+        openModal(
+          'پایان آزمون و مشاهده کارنامه',
+          `هنوز ${toPersianDigits(unanswered)} سؤال بی‌پاسخ مانده است. آیا می‌خواهید همین حالا کارنامه و جدول پوشش مطالب را ببینید؟ (بعداً می‌توانید به آزمون برگردید.)`,
+          'مشاهده کارنامه',
+          () => {
+            state.view = 'results';
+            render();
+          }
+        );
+      } else {
+        state.view = 'results';
+        render();
+      }
+    }
+
+    function render() {
+      updateProgress();
+      const quizView = document.getElementById('quizView');
+      const resultsView = document.getElementById('resultsView');
+
+      if (state.view === 'quiz') {
+        quizView.classList.remove('hidden');
+        resultsView.classList.add('hidden');
+        renderNavGrid();
+        renderQuestionCard();
+      } else {
+        quizView.classList.add('hidden');
+        resultsView.classList.remove('hidden');
+        renderResults();
+      }
+    }
+
+    document.getElementById('btnShowResults').addEventListener('click', handleFinishRequest);
+    document.getElementById('btnResetQuiz').addEventListener('click', () => {
+      openModal(
+        'شروع مجدد آزمون',
+        'با شروع مجدد، تمام پاسخ‌های ثبت‌شدهٔ شما پاک می‌شوند و آزمون از سؤال ۱ آغاز می‌شود. ادامه می‌دهید؟',
+        'پاک کردن و شروع مجدد',
+        () => {
+          state.currentIndex = 0;
+          state.view = 'quiz';
+          state.pendingSelection = Array(QUESTIONS.length).fill(null);
+          state.submittedAnswer = Array(QUESTIONS.length).fill(null);
+          state.revealedKey = Array(QUESTIONS.length).fill(false);
+          persistState();
+          render();
+        }
+      );
+    });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', render, { once: true });
+    } else {
+      render();
+    }
+  </script>
+</body>
+</html>
